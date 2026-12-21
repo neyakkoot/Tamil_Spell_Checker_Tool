@@ -1,41 +1,29 @@
 # தமிழ் பிழைதிருத்தி | Tamil Proofreader
 
-A lightweight, Tamil-first spell-checking web app designed for GitHub Pages. The interface and starter dictionary are based on the uploaded **தமிழிணைய பிழைதிருத்தி / Tamilinaiya Spellchecker** user manuals and source bundle.
+[![GitHub Pages](https://img.shields.io/badge/Live%20Demo-GitHub%20Pages-2ea44f?style=for-the-badge&logo=github)](https://neyakkoot.github.io/Tamil_Spell_Checker_Tool/)
+[![License](https://img.shields.io/badge/License-Open%20Source-blue?style=for-the-badge)](#credits-and-source-basis)
+[![Client-Side](https://img.shields.io/badge/Privacy-100%25%20Browser--Side-orange?style=for-the-badge)](#features)
 
-## Features
-- Clean, responsive Tamil interface.
-- Local browser-side checking against 39,843 dictionary entries extracted from the supplied `DB.json`.
-- Suggestions using edit-distance matching, plus a small set of example corrections.
-- Ignore a word for the current session.
-- Open `.txt` / `.md` files, copy corrected text, and download as UTF-8 text.
-- No text is uploaded to a server.
+**இணைய வழி நேரடிப் பயன்பாடு (Live Demo):** [https://neyakkoot.github.io/Tamil_Spell_Checker_Tool/](https://neyakkoot.github.io/Tamil_Spell_Checker_Tool/)
 
-## Run locally
-Open `index.html` in a modern browser. For best compatibility, serve the folder with a local static server:
+GitHub Pages-இல் இயங்கும் வகையில் உருவாக்கப்பட்ட எளிய, விரைவான தமிழ் முதன்மை (Tamil-first) உலாவி வழிச் சொற்பிழைதிருத்தி. இதனுடைய இடைமுகமும் அடிப்படை அகராதியும் **தமிழிணைய பிழைதிருத்தி (Tamilinaiya Spellchecker)** பயனர் கையேடுகள் மற்றும் மூலத் தொகுப்பின் அடிப்படையில் வடிவமைக்கப்பட்டுள்ளன.
+
+---
+
+## ✨ சிறப்பம்சங்கள் (Features)
+
+* **தூய்மையான தமிழ் இடைமுகம்:** கணினி, கைபேசி என அனைத்துத் திரைகளுக்கும் பொருந்தும் எளிய வடிவமைப்பு.
+* **உலாவி வழிச் சரிபார்ப்பு (100% Privacy):** நீங்கள் தட்டச்சு செய்யும் உரை எந்த வெளிச் சேவையகத்திற்கும் (Server) அனுப்பப்படுவதில்லை; அனைத்தும் உங்கள் உலாவியிலேயே (Client-side) இயங்குகின்றன.
+* **பெரிய அடிப்படை அகராதி:** வழங்கப்பட்ட `DB.json` கோப்பிலிருந்து பிரித்தெடுக்கப்பட்ட **39,843 தமிழ் அகராதிப் பதிவுகள்** (`dictionary.json`).
+* **திருத்தப் பரிந்துரைகள்:** எழுத்து இடைவெளிப் பொருத்தம் (Edit-distance / Levenshtein matching) மற்றும் மாதிரித் திருத்த விதிகளின் அடிப்படையில் உடனடிப் பரிந்துரைகள்.
+* **தனிப்பயன் தவிர்ப்பு:** நடப்பு அமர்வில் (Session) குறிப்பிட்ட சொற்களைப் பிழையில்லை எனப் புறக்கணிக்கும் (Ignore) வசதி.
+* **கோப்பு மேலாண்மை:** `.txt` / `.md` கோப்புகளைத் திறத்தல், திருத்திய உரையை நகலெடுத்தல் மற்றும் UTF-8 உரையாகப் பதிவிறக்கம் செய்தல்.
+
+---
+
+## 🚀 கணினியில் இயக்குவது எப்படி? (Run Locally)
+
+`index.html` கோப்பை நேரடியாக நவீன உலாவியில் திறக்கலாம். இருப்பினும், JSON அகராதி சரியாகச் செயல்பட உள்ளூர்ச் சேவையகம் (Local Static Server) வழியாக இயக்குவது சிறந்தது:
 
 ```bash
 python -m http.server 8000
-```
-Then visit `http://localhost:8000`.
-
-## Publish with GitHub Pages
-1. Create a new GitHub repository.
-2. Upload `index.html`, `style.css`, `app.js`, and `dictionary.json` to the repository root.
-3. Open **Settings → Pages**.
-4. Under **Build and deployment**, choose **Deploy from a branch**, select `main` and `/ (root)`, then save.
-5. Open the Pages URL shown by GitHub.
-
-## Important scope and limitations
-The supplied desktop program is a C# Windows Forms application. Its full grammar and morphology engine is implemented in the original `VaaniEditor` component; the uploaded bundle does not provide a ready-to-run browser API. This repository is therefore a **web prototype**, not a complete port of the original engine. It currently checks dictionary membership and gives approximate spelling suggestions. It does not yet reproduce the original sandhi, conjugation, homophone, Unicode-normalization, and morphology rules. Dictionary-missing words can be valid names, dialect words, or technical terms; review every suggestion before accepting it.
-
-The included dictionary was extracted from the fifth collection in the supplied `DB.json`. The original data file contained trailing commas, which were removed to make the extracted word list usable as JSON. The starter word list is retained as `dictionary.json`.
-
-## Next development milestones
-- Port the original Tamil morphology and sandhi rules into JavaScript or WebAssembly.
-- Add user-managed custom dictionary and replacement rules.
-- Add Unicode normalization checks and more contextual suggestions.
-- Add automated tests for Tamil words and grammatical cases.
-- Add keyboard layouts (Tamil99 / phonetic) if required.
-
-## Credits and source basis
-Based on the documentation and source files in the user-provided `Pizhaithiruthi.zip`, including the Tamilinaiya Spellchecker user manuals, `DB.json`, and the Vaani C# source. The manuals describe Boyer–Moore matching, Levenshtein-based suggestions, and Tamil grammatical correction features in the original desktop tool. This web starter does not claim to implement all those capabilities.
