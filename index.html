@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ta">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102b2a"><title>தமிழ் பிழைதிருத்தி | Tamil Proofreader</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manjari:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="#"><span class="brand-mark">அ</span><span><b>தமிழ் பிழைதிருத்தி</b><small>TAMIL PROOFREADER</small></span></a><nav><a href="#how">எப்படிப் பயன்படுத்துவது?</a><a href="https://github.com/" target="_blank" rel="noreferrer">GitHub ↗</a></nav><span class="version">OPEN SOURCE · BETA</span></header>
+<main>
+<section class="hero"><div class="hero-copy"><div class="eyebrow"><i></i> தமிழ் எழுத்தின் துணைவன்</div><h1>எழுத்துப் பிழைகளை<br><em>எளிதாகத் திருத்துங்கள்.</em></h1><p>உங்கள் தமிழ்ப் படைப்புகளைச் சரிபார்த்து, பரிந்துரைகளைப் பெற்று, செம்மையான எழுத்தாக்கத்தை உருவாக்குங்கள்.</p><div class="hero-points"><span>✦ 39,000+ அகராதிச் சொற்கள்</span><span>✦ தனிப்பயன் சொற்கள்</span><span>✦ தனியுரிமை முன்னுரிமை</span></div></div><div class="hero-art"><div class="orb orb1"></div><div class="orb orb2"></div><div class="paper"><div class="paper-head"><span>தமிழ் உரை</span><span class="dots">•••</span></div><div class="sample-line">தமிழ் மொழி <u>அழகான</u> மொழி.</div><div class="sample-line">நாம் தமிழை <mark>பாதுகாப்போம்</mark>.</div><div class="sample-line faded">எழுத்துப் பிழை இல்லாமல்...</div><div class="paper-foot"><b>✓</b> மொழியின் அழகு, எழுத்தில்!</div></div><div class="spark">✳</div></div></section>
+<section class="workspace">
+<div class="section-heading"><div><span class="eyebrow dark">உங்கள் பணியிடம்</span><h2>உரையைச் சரிபார்க்கலாம்</h2></div><div class="privacy"><span>●</span> உங்கள் உரை உங்கள் சாதனத்திலேயே இருக்கும்</div></div>
+<div class="editor-card">
+<div class="toolbar"><div class="tabs"><button class="tab active">✎ உரைத் திருத்தம்</button></div><div class="tools"><button id="sampleBtn" class="quiet">மாதிரி உரை</button><button id="openBtn" class="quiet">கோப்பைத் திற</button><input type="file" id="fileInput" accept=".txt,.md" hidden><button id="clearBtn" class="quiet">அழி</button></div></div>
+<textarea id="editor" spellcheck="false" placeholder="சரிபார்க்க வேண்டிய தமிழ்ப் பகுதியை இங்கே தட்டச்சு செய்யவும் அல்லது ஒட்டவும்..."></textarea>
+<div class="editor-bottom"><span id="counts">0 சொற்கள் · 0 எழுத்துகள்</span><button id="checkBtn" class="primary">பிழைகளைச் சரிபார் <span>→</span></button></div>
+</div>
+<div id="results" class="results hidden">
+<div class="result-summary"><div><span class="eyebrow dark">சரிபார்ப்பு முடிவு</span><h2>உங்கள் உரை ஆய்வு செய்யப்பட்டது</h2><p id="resultNote">கண்டறியப்பட்ட சொற்களைத் தேர்ந்தெடுத்து திருத்தலாம்.</p></div><div class="stats"><div><b id="errorCount">0</b><small>கவனிக்க வேண்டியவை</small></div><div><b id="goodCount">0</b><small>அகராதியில் உள்ளவை</small></div></div></div>
+<div class="result-layout"><div class="preview-panel"><div class="panel-title">உரை முன்னோட்டம் <span class="legend"><i class="red"></i> சரிபார்க்கவும் <i class="green"></i> திருத்தப்பட்டது</span></div><div id="preview" class="preview"></div></div><aside class="suggest-panel"><div class="panel-title">பரிந்துரைகள் <span id="issueBadge" class="badge">0</span></div><div id="issues" class="issues"><p class="empty">பிழைகள் இங்கே காட்டப்படும்.</p></div></aside></div>
+<div class="result-actions"><button id="copyBtn" class="quiet">உரையை நகலெடு</button><button id="downloadBtn" class="quiet">.txt ஆகப் பதிவிறக்கு</button></div>
+</div>
+</section>
+<section id="how" class="how"><div><span class="eyebrow dark">எளிமையான நடைமுறை</span><h2>மூன்று படிகளில் செம்மையான தமிழ்</h2></div><div class="steps"><article><b>01</b><h3>உரையை உள்ளிடுங்கள்</h3><p>தட்டச்சு செய்யுங்கள் அல்லது கோப்பிலிருந்து உரையைத் திறக்கவும்.</p></article><article><b>02</b><h3>பிழைகளைச் சரிபாருங்கள்</h3><p>அகராதியில் இல்லாத சொற்களும் அருகிலுள்ள பரிந்துரைகளும் காட்டப்படும்.</p></article><article><b>03</b><h3>திருத்தி சேமியுங்கள்</h3><p>பரிந்துரையைத் தேர்ந்தெடுத்து உரையை நகலெடுக்கவும் அல்லது பதிவிறக்கவும்.</p></article></div></section>
+</main>
+<footer><span>தமிழ் பிழைதிருத்தி</span><span>தமிழ் மொழிக்காக · திறந்த மூல முயற்சி</span></footer>
+<script src="app.js"></script></body></html>
