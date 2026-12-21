@@ -1,29 +1,64 @@
 <!doctype html>
 <html lang="ta">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#102b2a"><title>தமிழ் பிழைதிருத்தி | Tamil Proofreader</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Manjari:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="தமிழ் எழுத்துப்பிழைகளைச் சரிபார்த்து திருத்த உதவும் திறந்த மூல இணையக் கருவி.">
+  <title>தமிழ் செம்மை — Tamil Proofreader</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manjari:wght@400;500;600;700&family=Noto+Sans+Tamil:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="topbar"><a class="brand" href="#"><span class="brand-mark">அ</span><span><b>தமிழ் பிழைதிருத்தி</b><small>TAMIL PROOFREADER</small></span></a><nav><a href="#how">எப்படிப் பயன்படுத்துவது?</a><a href="https://github.com/" target="_blank" rel="noreferrer">GitHub ↗</a></nav><span class="version">OPEN SOURCE · BETA</span></header>
-<main>
-<section class="hero"><div class="hero-copy"><div class="eyebrow"><i></i> தமிழ் எழுத்தின் துணைவன்</div><h1>எழுத்துப் பிழைகளை<br><em>எளிதாகத் திருத்துங்கள்.</em></h1><p>உங்கள் தமிழ்ப் படைப்புகளைச் சரிபார்த்து, பரிந்துரைகளைப் பெற்று, செம்மையான எழுத்தாக்கத்தை உருவாக்குங்கள்.</p><div class="hero-points"><span>✦ 39,000+ அகராதிச் சொற்கள்</span><span>✦ தனிப்பயன் சொற்கள்</span><span>✦ தனியுரிமை முன்னுரிமை</span></div></div><div class="hero-art"><div class="orb orb1"></div><div class="orb orb2"></div><div class="paper"><div class="paper-head"><span>தமிழ் உரை</span><span class="dots">•••</span></div><div class="sample-line">தமிழ் மொழி <u>அழகான</u> மொழி.</div><div class="sample-line">நாம் தமிழை <mark>பாதுகாப்போம்</mark>.</div><div class="sample-line faded">எழுத்துப் பிழை இல்லாமல்...</div><div class="paper-foot"><b>✓</b> மொழியின் அழகு, எழுத்தில்!</div></div><div class="spark">✳</div></div></section>
-<section class="workspace">
-<div class="section-heading"><div><span class="eyebrow dark">உங்கள் பணியிடம்</span><h2>உரையைச் சரிபார்க்கலாம்</h2></div><div class="privacy"><span>●</span> உங்கள் உரை உங்கள் சாதனத்திலேயே இருக்கும்</div></div>
-<div class="editor-card">
-<div class="toolbar"><div class="tabs"><button class="tab active">✎ உரைத் திருத்தம்</button></div><div class="tools"><button id="sampleBtn" class="quiet">மாதிரி உரை</button><button id="openBtn" class="quiet">கோப்பைத் திற</button><input type="file" id="fileInput" accept=".txt,.md" hidden><button id="clearBtn" class="quiet">அழி</button></div></div>
-<textarea id="editor" spellcheck="false" placeholder="சரிபார்க்க வேண்டிய தமிழ்ப் பகுதியை இங்கே தட்டச்சு செய்யவும் அல்லது ஒட்டவும்..."></textarea>
-<div class="editor-bottom"><span id="counts">0 சொற்கள் · 0 எழுத்துகள்</span><button id="checkBtn" class="primary">பிழைகளைச் சரிபார் <span>→</span></button></div>
-</div>
-<div id="results" class="results hidden">
-<div class="result-summary"><div><span class="eyebrow dark">சரிபார்ப்பு முடிவு</span><h2>உங்கள் உரை ஆய்வு செய்யப்பட்டது</h2><p id="resultNote">கண்டறியப்பட்ட சொற்களைத் தேர்ந்தெடுத்து திருத்தலாம்.</p></div><div class="stats"><div><b id="errorCount">0</b><small>கவனிக்க வேண்டியவை</small></div><div><b id="goodCount">0</b><small>அகராதியில் உள்ளவை</small></div></div></div>
-<div class="result-layout"><div class="preview-panel"><div class="panel-title">உரை முன்னோட்டம் <span class="legend"><i class="red"></i> சரிபார்க்கவும் <i class="green"></i> திருத்தப்பட்டது</span></div><div id="preview" class="preview"></div></div><aside class="suggest-panel"><div class="panel-title">பரிந்துரைகள் <span id="issueBadge" class="badge">0</span></div><div id="issues" class="issues"><p class="empty">பிழைகள் இங்கே காட்டப்படும்.</p></div></aside></div>
-<div class="result-actions"><button id="copyBtn" class="quiet">உரையை நகலெடு</button><button id="downloadBtn" class="quiet">.txt ஆகப் பதிவிறக்கு</button></div>
-</div>
-</section>
-<section id="how" class="how"><div><span class="eyebrow dark">எளிமையான நடைமுறை</span><h2>மூன்று படிகளில் செம்மையான தமிழ்</h2></div><div class="steps"><article><b>01</b><h3>உரையை உள்ளிடுங்கள்</h3><p>தட்டச்சு செய்யுங்கள் அல்லது கோப்பிலிருந்து உரையைத் திறக்கவும்.</p></article><article><b>02</b><h3>பிழைகளைச் சரிபாருங்கள்</h3><p>அகராதியில் இல்லாத சொற்களும் அருகிலுள்ள பரிந்துரைகளும் காட்டப்படும்.</p></article><article><b>03</b><h3>திருத்தி சேமியுங்கள்</h3><p>பரிந்துரையைத் தேர்ந்தெடுத்து உரையை நகலெடுக்கவும் அல்லது பதிவிறக்கவும்.</p></article></div></section>
+<header class="topbar">
+  <a class="brand" href="#" aria-label="தமிழ் செம்மை முகப்பு"><span class="brand-icon">அ</span><span class="brand-name">தமிழ் செம்மை<small>TAMIL PROOFREADER</small></span></a>
+  <div class="top-links"><span class="privacy"><span class="lock">◈</span> உங்கள் உரை உங்கள் சாதனத்திலேயே இருக்கும்</span><a href="#guide">வழிகாட்டி</a><a class="github-link" href="https://github.com/neyakkoot" target="_blank" rel="noreferrer">GitHub ↗</a></div>
+  <button id="themeBtn" class="icon-btn" aria-label="தோற்றத்தை மாற்று" title="தோற்றத்தை மாற்று">☾</button>
+</header>
+<main class="shell">
+  <section class="welcome">
+    <div><div class="kicker"><span class="pulse"></span> தமிழ் எழுத்தின் நம்பிக்கையான துணை</div><h1>உங்கள் தமிழை <span>மேலும் செம்மையாக்குங்கள்.</span></h1><p>எழுத்துப் பிழைகளைக் கண்டறிந்து, பொருத்தமான பரிந்துரைகளைப் பெற்று, தெளிவான தமிழில் எழுதுங்கள்.</p></div>
+    <div class="welcome-badge"><div class="badge-symbol">அ</div><div><strong>தமிழுக்காக உருவாக்கப்பட்டது</strong><small>அகராதி அடிப்படையிலான சரிபார்ப்பு</small></div></div>
+  </section>
+
+  <section class="work-area">
+    <div class="section-top"><div><span class="section-label">உங்கள் பணியிடம்</span><h2>ஆவணத் திருத்தம்</h2></div><div class="dictionary-status"><span class="status-dot" id="dictDot"></span><span id="dictStatus">அகராதி ஏற்றப்படுகிறது…</span></div></div>
+    <div class="work-grid">
+      <section class="document-card">
+        <div class="doc-toolbar"><div class="doc-title"><span class="doc-icon">▤</span><div><strong>உங்கள் உரை</strong><small>தமிழ் ஆவணம்</small></div></div><div class="toolbar-actions"><button class="tool-btn" id="sampleBtn">✦ மாதிரி உரை</button><button class="tool-btn" id="openBtn">↑ கோப்பைத் திற</button><input type="file" id="fileInput" accept=".txt,.md" hidden><button class="tool-btn danger" id="clearBtn">அழி</button></div></div>
+        <textarea id="editor" spellcheck="false" placeholder="உங்கள் தமிழ்க் கட்டுரை, ஆய்வுரை அல்லது குறிப்புகளை இங்கே தட்டச்சு செய்யவும்…"></textarea>
+        <div class="doc-footer"><div class="doc-metrics"><span id="counts">0 சொற்கள்</span><span class="metric-sep">·</span><span id="chars">0 எழுத்துகள்</span></div><button id="checkBtn" class="check-btn"><span>பிழைகளைச் சரிபார்</span><b>→</b></button></div>
+      </section>
+      <aside class="insight-card">
+        <div class="insight-head"><div><span class="section-label">எழுத்துத் தரம்</span><h3>சரிபார்ப்பு நிலை</h3></div><span class="sparkle">✧</span></div>
+        <div class="score-wrap"><div class="score-ring" id="scoreRing"><div><strong id="score">—</strong><small>மதிப்பெண்</small></div></div><div class="score-copy"><strong id="scoreTitle">தொடங்கத் தயார்</strong><p id="scoreText">உரையைச் சரிபார்த்ததும் உங்கள் எழுத்தின் நிலை இங்கே தோன்றும்.</p></div></div>
+        <div class="quick-stats"><div><span class="stat-icon red-icon">!</span><div><strong id="sideErrors">0</strong><small>கவனிக்க வேண்டியவை</small></div></div><div><span class="stat-icon green-icon">✓</span><div><strong id="sideGood">0</strong><small>அகராதியில் உள்ளவை</small></div></div></div>
+        <div class="tip-box"><span>✦</span><p><b>சிறு குறிப்பு</b> — பரிந்துரையைத் தேர்ந்தெடுக்கும் முன் வாக்கியத்தின் பொருளையும் சரிபார்க்கவும்.</p></div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="results" class="results hidden">
+    <div class="results-heading"><div><span class="section-label">ஆய்வு அறிக்கை</span><h2>திருத்தப் பரிந்துரைகள்</h2><p id="resultNote">கண்டறியப்பட்ட சொற்களைப் பரிசீலிக்கவும்.</p></div><div class="result-total"><strong id="errorCount">0</strong><span>பிழைகள் கண்டறியப்பட்டன</span></div></div>
+    <div class="result-grid">
+      <section class="preview-card"><div class="card-head"><div><span class="head-icon">▤</span><strong>உரை முன்னோட்டம்</strong></div><div class="legend"><i></i> கவனிக்கவும் <b></b> திருத்தப்பட்டது</div></div><div id="preview" class="preview"></div></section>
+      <aside class="suggest-card"><div class="card-head"><div><span class="head-icon">✧</span><strong>பரிந்துரைகள்</strong></div><span id="issueBadge" class="count-pill">0</span></div><div id="issues" class="issues"><p class="empty">பரிந்துரைகள் இங்கே தோன்றும்.</p></div></aside>
+    </div>
+    <div class="result-actions"><button id="copyBtn" class="secondary-btn">▣ உரையை நகலெடு</button><button id="downloadBtn" class="secondary-btn">↓ .txt பதிவிறக்கு</button></div>
+  </section>
+
+
+
+  <section id="sentenceAnalysis" class="sentence-analysis hidden">
+    <div class="results-heading"><div><span class="section-label">Sentence Pattern Engine</span><h2>வாக்கிய அமைப்பு ஆய்வு</h2><p>SentencePattern தரவுத்தளத்தில் உள்ள சொல்–இலக்கண வகைத் தகவல்களின் அடிப்படையில்.</p></div><span class="pattern-chip">தமிழ் → இலக்கண வகை</span></div>
+    <div id="patternSummary" class="pattern-summary"></div>
+    <div id="patternFindings" class="pattern-findings"></div>
+    <p class="pattern-note">குறிப்பு: பெயர்ச்சொல், வினைச்சொல் போன்ற வகைகள் தரவுத்தளத்தில் உள்ள பதிவுகளிலிருந்து பெறப்படுகின்றன. சொல் வகைத் தகவல் இல்லாத சொற்கள் அல்லது பல பொருள் தரும் சொற்கள் காரணமாக முடிவுகள் முழுமையான இலக்கணத் தீர்ப்பாகாது.</p>
+  </section>
+
+  <section id="guide" class="guide"><div class="guide-heading"><span class="section-label">எளிமையான நடைமுறை</span><h2>மூன்று படிகளில் செம்மையான தமிழ்</h2></div><div class="guide-steps"><article><span class="step-no">01</span><h3>உரையை உள்ளிடுங்கள்</h3><p>உங்கள் உரையைத் தட்டச்சு செய்யுங்கள் அல்லது கோப்பிலிருந்து திறக்கவும்.</p></article><article><span class="step-no">02</span><h3>பரிந்துரைகளைப் பாருங்கள்</h3><p>அகராதியில் இல்லாத சொற்களையும் அருகிலுள்ள சொல் பரிந்துரைகளையும் காணுங்கள்.</p></article><article><span class="step-no">03</span><h3>திருத்தி பகிருங்கள்</h3><p>பொருத்தமான திருத்தத்தைத் தேர்ந்தெடுத்து உரையை நகலெடுக்கவும் அல்லது சேமிக்கவும்.</p></article></div></section>
 </main>
-<footer><span>தமிழ் பிழைதிருத்தி</span><span>தமிழ் மொழிக்காக · திறந்த மூல முயற்சி</span></footer>
-<script src="app.js"></script></body></html>
+<footer><a class="footer-brand" href="#">தமிழ் செம்மை</a><span>தமிழ் மொழிக்காக · திறந்த மூல முயற்சி</span><span>அகராதி அடிப்படையிலான சரிபார்ப்பு</span></footer>
+<script src="app.js"></script>
+</body></html>
