@@ -25,7 +25,7 @@ const grammarRules=[
 function analyze(){let text=$('#editor').value;if(!text.trim()){alert('முதலில் உரையை உள்ளிடுங்கள்.');return}if(!dictionary.size){alert('அகராதி இன்னும் ஏற்றப்படுகிறது. சிறிது நேரம் கழித்து முயற்சிக்கவும்.');return}
  let issues=[];let unique=[...new Set(words(text))];unique.forEach(w=>{if(dictionary.has(w)||custom.has(w)||ignored.has(w))return;issues.push({word:w,suggestions:suggest(w),category:'எழுத்துப்பிழை',note:'இந்தச் சொல் அகராதியில் இல்லை. பெயர், புதிய சொல் அல்லது தொழில்நுட்பச் சொல்லாகவும் இருக்கலாம்; சூழலுடன் சரிபார்க்கவும்.'})});
  grammarRules.forEach(rule=>{rule.pattern.lastIndex=0;let match;while((match=rule.pattern.exec(text))!==null){if(!ignored.has(match[0]))issues.push({word:match[0],suggestions:[rule.replacement],category:rule.category,note:rule.note});if(!match[0].length)rule.pattern.lastIndex++}});
- currentIssues=issues;fixedText=text;lastChecked=true;render();analyzeSentencePatterns(text);$('#results').classList.remove('hidden');$('#results').scrollIntoView({behavior:'smooth',block:'start'})}
+ currentIssues=issues;fixedText=text;lastChecked=true;render();analyzeSentencePatterns(text);analyzeTolkappiyam(text);$('#results').classList.remove('hidden');$('#results').scrollIntoView({behavior:'smooth',block:'start'})}
 
 function render(){let html=escapeHTML(fixedText);for(let issue of currentIssues){let w=issue.word,re=new RegExp(w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'g');html=html.replace(re,`<span class="word-error" data-word="${escapeHTML(w)}" title="பரிந்துரைகளைக் காண்க">${escapeHTML(w)}</span>`)}$('#preview').innerHTML=html;let unique=new Set(words(fixedText)).size,good=Math.max(0,unique-currentIssues.length),score=unique?Math.max(0,Math.round(good/unique*100)):100;$('#errorCount').textContent=currentIssues.length;$('#sideErrors').textContent=currentIssues.length;$('#sideGood').textContent=good;$('#issueBadge').textContent=currentIssues.length;$('#score').textContent=score;$('#scoreRing').style.background=`conic-gradient(#75ad7b ${score*3.6}deg,#e9efeb 0deg)`;$('#scoreTitle').textContent=currentIssues.length?'சில சொற்களைச் சரிபார்க்கவும்':'நன்றாக உள்ளது!';$('#scoreText').textContent=currentIssues.length?`${currentIssues.length} சொற்களுக்கு உங்கள் கவனம் தேவை.`:'கண்டறியப்பட்ட எழுத்துப்பிழைகள் இல்லை.';$('#resultNote').textContent=currentIssues.length?`${currentIssues.length} சொற்கள் அகராதியில் இல்லை. பரிந்துரைகளைப் பரிசீலிக்கவும்.`:'அகராதியில் இல்லாத சொற்கள் எதுவும் கண்டறியப்படவில்லை.';let host=$('#issues');host.innerHTML='';if(!currentIssues.length){host.innerHTML='<p class="empty">அருமை! கவனிக்க வேண்டிய சொற்கள் இல்லை.</p>';return}currentIssues.forEach(issue=>{let {word,suggestions}=issue;let div=document.createElement('div');div.className='issue';let choices=suggestions.length?suggestions.map(s=>`<button class="choice" data-replace="${escapeHTML(s)}">${escapeHTML(s)}</button>`).join(''):'<small>பரிந்துரை கிடைக்கவில்லை</small>';div.innerHTML=`<strong>${escapeHTML(word)}</strong><small>${escapeHTML(issue.category||'எழுத்துப்பிழை')} · ${escapeHTML(issue.note||'பரிந்துரையைத் தேர்ந்தெடுக்கவும்')}</small><div class="choices">${choices}<button class="ignore">பிழை இல்லை</button></div>`;div.querySelectorAll('[data-replace]').forEach(b=>b.onclick=()=>replaceWord(word,b.dataset.replace));div.querySelector('.ignore').onclick=()=>{ignored.add(word);currentIssues=currentIssues.filter(x=>x.word!==word);render()};host.append(div)})}
 function replaceWord(old,w){fixedText=fixedText.replaceAll(old,w);$('#editor').value=fixedText;currentIssues=currentIssues.filter(x=>x.word!==old);render();updateCounts()}
@@ -170,3 +170,53 @@ fetch('tolkappiyam_part1.json')
    search.addEventListener('input',render);
  })
  .catch(()=>{const s=$('#tolkappiyamPart1Status');if(s)s.textContent='பாகம் 1 ஆதாரக் கோப்பை ஏற்ற முடியவில்லை.'});
+
+
+/* தொல்காப்பிய இலக்கணப் பகுப்பாய்வு இயந்திரம்.
+   ஆதார நூற்பாக்களில் உள்ள குறிப்பிட்ட எடுத்துக்காட்டுகளை மட்டும் அடையாளம் காண்கிறது.
+   இது பிழைத் தீர்ப்பு அல்ல; தானியங்கி மாற்றமும் செய்யாது. */
+const tolkappiyamRuleFiles=[
+ ['ezhuthu_rules.json','எழுத்திலக்கணம்'],
+ ['punarchi_rules.json','புணர்ச்சி'],
+ ['urubu_rules.json','உருபியல்'],
+ ['uyirmei_rules.json','உயிர்மயங்கியல்'],
+ ['pulli_rules.json','புள்ளிமயங்கியல்'],
+ ['kutriyalukaram_rules.json','குற்றியலுகரம்']
+];
+let tolkappiyamAnalysisRules=[];
+const tolkappiyamRulesReady=Promise.all(tolkappiyamRuleFiles.map(async ([file,module])=>{
+ const response=await fetch(file);if(!response.ok)throw new Error(file);
+ const data=await response.json();
+ return (data.analysis_patterns||[]).map(rule=>({...rule,module,moduleFile:file}));
+})).then(groups=>{tolkappiyamAnalysisRules=groups.flat();return tolkappiyamAnalysisRules;});
+function analyzeTolkappiyam(text){
+ const panel=$('#tolkappiyamAnalysis'),summary=$('#tolkappiyamAnalysisSummary'),host=$('#tolkappiyamAnalysisFindings');
+ if(!panel||!summary||!host)return;
+ tolkappiyamRulesReady.then(rules=>{
+  const findings=[];
+  rules.forEach(rule=>{
+   let re;try{re=new RegExp(rule.regex,'gu')}catch{return}
+   const hits=[...text.matchAll(re)].map(m=>m[0]);
+   const unique=[...new Set(hits)];
+   if(unique.length)findings.push({...rule,hits:unique});
+  });
+  const modulesHit=new Set(findings.map(x=>x.module)).size;
+  summary.innerHTML=`<div class="pattern-stat"><strong>${rules.length}</strong><small>ஆதாரப் பகுப்பாய்வு வடிவங்கள்</small></div><div class="pattern-stat"><strong>${findings.length}</strong><small>பொருந்திய விதி எடுத்துக்காட்டுகள்</small></div><div class="pattern-stat"><strong>${modulesHit}/6</strong><small>செயல்பட்ட தொகுப்புகள்</small></div>`;
+  host.innerHTML='';
+  if(!findings.length){host.innerHTML='<div class="pattern-item"><strong>ஆதார எடுத்துக்காட்டு பொருத்தம் இல்லை</strong><p>உள்ளிட்ட உரையில் தற்போதைய முதற்கட்ட விதித் தொகுப்புகளின் எடுத்துக்காட்டுகள் நேரடியாகக் காணப்படவில்லை. இதனால் உரை இலக்கணப் பிழையற்றது என்று முடிவு செய்ய முடியாது.</p></div>'}
+  findings.forEach(f=>{
+   const el=document.createElement('article');el.className='pattern-item good';
+   const title=document.createElement('strong');title.textContent=`ஆதாரப் பொருத்தம் · ${f.module} · நூற்பா ${f.sutra_number} · ${f.label}`;
+   const body=document.createElement('p');body.textContent=f.explanation;
+   const hits=document.createElement('p');hits.textContent=`கண்டறியப்பட்டவை: ${f.hits.join(' · ')}`;
+   const quote=document.createElement('p');quote.textContent=`நூற்பா: ${f.source_quote}`;
+   const note=document.createElement('p');note.textContent=`நிலை: ${f.status}. இது பிழை எனக் குறிக்கப்படவில்லை.`;
+   el.append(title,body,hits,quote,note);host.append(el);
+  });
+  panel.classList.remove('hidden');
+ }).catch(err=>{
+  panel.classList.remove('hidden');
+  if(summary)summary.textContent='விதித் தொகுப்புகளை ஏற்ற முடியவில்லை.';
+  if(host)host.textContent='ஆறு JSON விதிக் கோப்புகளும் index.html உடன் ஒரே கோப்புறையில் உள்ளனவா எனச் சரிபார்க்கவும்.';
+ });
+}

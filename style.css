@@ -43,3 +43,9 @@ body.dark{--ink:#e5eee9;--muted:#9aa9a1;--line:#2c4038;--surface:#172720;--canva
 .tolkappiyam-source-note{margin-top:18px;padding:14px 16px;background:var(--soft,#f3f8f4);border-radius:10px;font-size:.86rem;line-height:1.7}
 .tolkappiyam-source-note p{margin:5px 0 0}
 @media(max-width:650px){.tolkappiyam-part2{padding:14px}.part2-searchbar{grid-template-columns:1fr}.part2-sutra summary{align-items:flex-start;gap:8px}.part2-number{font-size:.72rem}.part2-sutra-title{font-size:.9rem}}
+
+
+/* Source-linked Tolkappiyam grammar analysis */
+#tolkappiyamAnalysis{margin-top:20px}
+#tolkappiyamAnalysis .pattern-item strong{color:var(--green)}
+#tolkappiyamAnalysis .pattern-item p{overflow-wrap:anywhere}
