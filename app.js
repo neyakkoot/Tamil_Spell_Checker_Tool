@@ -103,41 +103,96 @@ fetch('tolkappiyam_reference.json')
 
 /* தொல்காப்பியம் – எழுத்ததிகாரம் பாகம் 2: ஆதார நூற்பா/உரை தேடல்.
    இத்தரவுகள் வாசிப்பு மற்றும் ஆய்வுக்கானவை; தானியங்கி திருத்த விதிகள் அல்ல. */
-fetch('tolkappiyam_part2.json')
- .then(r=>{if(!r.ok)throw new Error('tolkappiyam_part2');return r.json()})
- .then(data=>{
-   const search=$('#tolkappiyamSearch'), filter=$('#tolkappiyamSectionFilter');
-   const host=$('#tolkappiyamPart2Results'), status=$('#tolkappiyamPart2Status');
-   if(!search||!filter||!host||!status)return;
-   const sections=[...new Set(data.sutras.map(x=>x.section).filter(Boolean))];
-   sections.forEach(s=>{const o=document.createElement('option');o.value=s;o.textContent=s;filter.append(o)});
-   status.textContent=`${data.sutras.length} நூற்பாக்கள் ஏற்றப்பட்டன · நூற்பா எண் வரம்பு ${data.sutra_number_range}.`;
-   const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-   function renderPart2(){
-     const q=search.value.trim().toLocaleLowerCase('ta'), sec=filter.value;
-     const results=data.sutras.filter(x=>(!sec||x.section===sec)&&(!q||`${x.number} ${x.section} ${x.subsection} ${x.sutra} ${x.commentary}`.toLocaleLowerCase('ta').includes(q)));
-     status.textContent=`${results.length} / ${data.sutras.length} நூற்பாக்கள்`;
-     host.innerHTML='';
-     if(!results.length){host.innerHTML='<p class="empty">பொருத்தமான நூற்பா கிடைக்கவில்லை. வேறு சொல்லை முயற்சிக்கவும்.</p>';return}
-     results.slice(0,60).forEach(x=>{
-       const article=document.createElement('details');article.className='part2-sutra';
-       const summary=document.createElement('summary');
-       summary.innerHTML=`<span class="part2-number">நூற்பா ${x.number}</span><span class="part2-sutra-title">${esc(x.sutra.split('\\n')[0]||x.subsection||'நூற்பா')}</span><span class="part2-chevron">＋</span>`;
-       const body=document.createElement('div');body.className='part2-sutra-body';
-       const section=document.createElement('p');section.className='part2-section-name';section.textContent=[x.section,x.subsection].filter(Boolean).join(' · ');
-       const verse=document.createElement('pre');verse.className='part2-verse';verse.textContent=x.sutra;
-       const commentary=document.createElement('div');commentary.className='part2-commentary';commentary.textContent=x.commentary||'இந்த நூற்பாவுக்கான உரைத் துணுக்கு தனியாகக் கிடைக்கவில்லை.';
-       body.append(section,verse,commentary);article.append(summary,body);host.append(article);
-     });
-     if(results.length>60){const note=document.createElement('p');note.className='part2-status';note.textContent='முதல் 60 முடிவுகள் மட்டும் காட்டப்படுகின்றன. தேடலை மேலும் குறுக்கவும்.';host.append(note)}
-   }
-   search.addEventListener('input',renderPart2);filter.addEventListener('change',renderPart2);renderPart2();
- })
- .catch(()=>{
-   const status=$('#tolkappiyamPart2Status');
-   if(status)status.textContent='பாகம் 2 ஆதாரக் கோப்பை ஏற்ற முடியவில்லை. JSON மற்றும் மூல Markdown கோப்புகள் ஒரே கோப்புறையில் உள்ளனவா எனச் சரிபார்க்கவும்.';
+Promise.all([
+ fetch('tolkappiyam_part2.json').then(r=>{if(!r.ok)throw new Error('part2');return r.json()}),
+ fetch('tolkappiyam_part1.json').then(r=>{if(!r.ok)throw new Error('part1');return r.json()})
+]).then(([data,part1])=>{
+ const search=$('#tolkappiyamSearch'),filter=$('#tolkappiyamSectionFilter');
+ const host=$('#tolkappiyamPart2Results'),status=$('#tolkappiyamPart2Status');
+ if(!search||!filter||!host||!status)return;
+ const sectionList=[
+  {name:'நூன்மரபு',range:'1–33',part:1},
+  {name:'மொழிமரபு',range:'34–82',part:1},
+  {name:'பிறப்பியல்',range:'83–102',part:1},
+  {name:'புணரியல்',range:'103–142',part:1},
+  {name:'தொகை மரபு',range:'143–172',part:1},
+  {name:'உருபியல்',range:'173–202',part:1},
+  {name:'உயிர்மயங்கியல்',range:'203–295',part:2},
+  {name:'புள்ளிமயங்கியல்',range:'296–405',part:2},
+  {name:'குற்றியலுகரப் புணரியல்',range:'406–483',part:2}
+ ];
+ sectionList.forEach(s=>{
+  const o=document.createElement('option');o.value=s.name;
+  o.textContent=`${s.name} (${s.range})`;filter.append(o);
  });
-
+ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const p1lines=String(part1.source_text||'').split(/\r?\n/);
+ const sectionStarts=sectionList.slice(0,6).map((s,i)=>{
+  const sectionPattern=i===4?'தொகை\\s*மரபு':s.name.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  const re=new RegExp('^\\s*'+(i+1)+'\\.\\s*'+sectionPattern);
+  let found=-1;
+  p1lines.forEach((line,k)=>{if(re.test(line))found=k});
+  return found;
+ });
+ function showPart1(section,q){
+  const ix=sectionList.findIndex(s=>s.name===section);
+  const from=sectionStarts[ix],to=ix===5?p1lines.length:sectionStarts[ix+1];
+  if(from<0){status.textContent='இந்தப் பகுதியின் தலைப்பை மூலக் கோப்பில் கண்டறிய முடியவில்லை.';return}
+  const lines=p1lines.slice(from,to>from?to:p1lines.length);
+  const matches=[];
+  if(q){
+   for(let i=0;i<lines.length;i++){
+    if(lines[i].toLocaleLowerCase('ta').includes(q)){
+     matches.push({line:from+i+1,text:lines.slice(Math.max(0,i-1),Math.min(lines.length,i+2)).join('\n')});
+     if(matches.length>=50)break;
+    }
+   }
+  }
+  host.innerHTML='';
+  if(q){
+   status.textContent=`${section}: ${matches.length} பொருத்தங்கள் (அதிகபட்சம் 50).`;
+   if(!matches.length){host.innerHTML='<p class="empty">இந்த இயல்பகுதியில் பொருத்தமான உரை கிடைக்கவில்லை.</p>';return}
+   matches.forEach(m=>{
+    const d=document.createElement('details');d.className='part2-sutra';
+    const s=document.createElement('summary');s.innerHTML=`<span class="part2-number">வரி ${m.line}</span><span class="part2-sutra-title">${esc(section)} – பொருத்தமான உரை</span><span class="part2-chevron">＋</span>`;
+    const b=document.createElement('div');b.className='part2-sutra-body';
+    const pre=document.createElement('pre');pre.className='part2-commentary';pre.textContent=m.text;
+    b.append(pre);d.append(s,b);host.append(d);
+   });
+  }else{
+   status.textContent=`${section} · நூற்பா ${sectionList[ix].range} · பாகம் 1 மூல உரை`;
+   const d=document.createElement('details');d.className='part2-sutra';d.open=true;
+   const s=document.createElement('summary');s.innerHTML=`<span class="part2-number">${sectionList[ix].range}</span><span class="part2-sutra-title">${esc(section)} – மூல உரை</span>`;
+   const b=document.createElement('div');b.className='part2-sutra-body';
+   const pre=document.createElement('pre');pre.className='part2-commentary';pre.textContent=lines.join('\n');
+   b.append(pre);d.append(s,b);host.append(d);
+  }
+ }
+ function render(){
+  const q=search.value.trim().toLocaleLowerCase('ta'),sec=filter.value;
+  if(sec&&sectionList.find(s=>s.name===sec)?.part===1){showPart1(sec,q);return}
+  const results=data.sutras.filter(x=>(!sec||String(x.section||'').startsWith(sec))&&(!q||`${x.number} ${x.section} ${x.subsection} ${x.sutra} ${x.commentary}`.toLocaleLowerCase('ta').includes(q)));
+  status.textContent=`${results.length} / ${data.sutras.length} நூற்பாக்கள் · பாகம் 2`;
+  host.innerHTML='';
+  if(!results.length){host.innerHTML='<p class="empty">பொருத்தமான நூற்பா கிடைக்கவில்லை. வேறு சொல்லை முயற்சிக்கவும்.</p>';return}
+  results.slice(0,60).forEach(x=>{
+   const article=document.createElement('details');article.className='part2-sutra';
+   const summary=document.createElement('summary');
+   summary.innerHTML=`<span class="part2-number">நூற்பா ${x.number}</span><span class="part2-sutra-title">${esc(x.sutra.split('\n')[0]||x.subsection||'நூற்பா')}</span><span class="part2-chevron">＋</span>`;
+   const body=document.createElement('div');body.className='part2-sutra-body';
+   const section=document.createElement('p');section.className='part2-section-name';section.textContent=[x.section,x.subsection].filter(Boolean).join(' · ');
+   const verse=document.createElement('pre');verse.className='part2-verse';verse.textContent=x.sutra;
+   const commentary=document.createElement('div');commentary.className='part2-commentary';commentary.textContent=x.commentary||'இந்த நூற்பாவுக்கான உரைத் துணுக்கு தனியாகக் கிடைக்கவில்லை.';
+   body.append(section,verse,commentary);article.append(summary,body);host.append(article);
+  });
+  if(results.length>60){const note=document.createElement('p');note.className='part2-status';note.textContent='முதல் 60 முடிவுகள் மட்டும் காட்டப்படுகின்றன. தேடலை மேலும் குறுக்கவும்.';host.append(note)}
+ }
+ search.addEventListener('input',render);filter.addEventListener('change',render);
+ status.textContent='எழுத்ததிகாரத்தின் 9 இயல்பகுதிகளும் ஏற்றப்பட்டன.';render();
+}).catch(()=>{
+ const status=$('#tolkappiyamPart2Status');
+ if(status)status.textContent='பாகம் 1 அல்லது பாகம் 2 ஆதாரக் கோப்பை ஏற்ற முடியவில்லை. இரு JSON கோப்புகளும் ஒரே கோப்புறையில் உள்ளனவா எனச் சரிபார்க்கவும்.';
+});
 
 /* தொல்காப்பியம் பாகம் 1: முழு மூல உரையில் தேடல். */
 fetch('tolkappiyam_part1.json')
