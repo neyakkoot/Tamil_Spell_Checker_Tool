@@ -25,7 +25,7 @@ const grammarRules=[
 function analyze(){let text=$('#editor').value;if(!text.trim()){alert('முதலில் உரையை உள்ளிடுங்கள்.');return}if(!dictionary.size){alert('அகராதி இன்னும் ஏற்றப்படுகிறது. சிறிது நேரம் கழித்து முயற்சிக்கவும்.');return}
  let issues=[];let unique=[...new Set(words(text))];unique.forEach(w=>{if(dictionary.has(w)||custom.has(w)||ignored.has(w))return;issues.push({word:w,suggestions:suggest(w),category:'எழுத்துப்பிழை',note:'இந்தச் சொல் அகராதியில் இல்லை. பெயர், புதிய சொல் அல்லது தொழில்நுட்பச் சொல்லாகவும் இருக்கலாம்; சூழலுடன் சரிபார்க்கவும்.'})});
  grammarRules.forEach(rule=>{rule.pattern.lastIndex=0;let match;while((match=rule.pattern.exec(text))!==null){if(!ignored.has(match[0]))issues.push({word:match[0],suggestions:[rule.replacement],category:rule.category,note:rule.note});if(!match[0].length)rule.pattern.lastIndex++}});
- currentIssues=issues;fixedText=text;lastChecked=true;render();analyzeSentencePatterns(text);analyzeTolkappiyam(text);$('#results').classList.remove('hidden');$('#results').scrollIntoView({behavior:'smooth',block:'start'})}
+ currentIssues=issues;fixedText=text;lastChecked=true;render();analyzeSentencePatterns(text);analyzeTolkappiyam(text);analyzeNoonmarabu(text);analyzeMeiMayakkam(text);$('#results').classList.remove('hidden');$('#results').scrollIntoView({behavior:'smooth',block:'start'})}
 
 function render(){let html=escapeHTML(fixedText);for(let issue of currentIssues){let w=issue.word,re=new RegExp(w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'g');html=html.replace(re,`<span class="word-error" data-word="${escapeHTML(w)}" title="பரிந்துரைகளைக் காண்க">${escapeHTML(w)}</span>`)}$('#preview').innerHTML=html;let unique=new Set(words(fixedText)).size,good=Math.max(0,unique-currentIssues.length),score=unique?Math.max(0,Math.round(good/unique*100)):100;$('#errorCount').textContent=currentIssues.length;$('#sideErrors').textContent=currentIssues.length;$('#sideGood').textContent=good;$('#issueBadge').textContent=currentIssues.length;$('#score').textContent=score;$('#scoreRing').style.background=`conic-gradient(#75ad7b ${score*3.6}deg,#e9efeb 0deg)`;$('#scoreTitle').textContent=currentIssues.length?'சில சொற்களைச் சரிபார்க்கவும்':'நன்றாக உள்ளது!';$('#scoreText').textContent=currentIssues.length?`${currentIssues.length} சொற்களுக்கு உங்கள் கவனம் தேவை.`:'கண்டறியப்பட்ட எழுத்துப்பிழைகள் இல்லை.';$('#resultNote').textContent=currentIssues.length?`${currentIssues.length} சொற்கள் அகராதியில் இல்லை. பரிந்துரைகளைப் பரிசீலிக்கவும்.`:'அகராதியில் இல்லாத சொற்கள் எதுவும் கண்டறியப்படவில்லை.';let host=$('#issues');host.innerHTML='';if(!currentIssues.length){host.innerHTML='<p class="empty">அருமை! கவனிக்க வேண்டிய சொற்கள் இல்லை.</p>';return}currentIssues.forEach(issue=>{let {word,suggestions}=issue;let div=document.createElement('div');div.className='issue';let choices=suggestions.length?suggestions.map(s=>`<button class="choice" data-replace="${escapeHTML(s)}">${escapeHTML(s)}</button>`).join(''):'<small>பரிந்துரை கிடைக்கவில்லை</small>';div.innerHTML=`<strong>${escapeHTML(word)}</strong><small>${escapeHTML(issue.category||'எழுத்துப்பிழை')} · ${escapeHTML(issue.note||'பரிந்துரையைத் தேர்ந்தெடுக்கவும்')}</small><div class="choices">${choices}<button class="ignore">பிழை இல்லை</button></div>`;div.querySelectorAll('[data-replace]').forEach(b=>b.onclick=()=>replaceWord(word,b.dataset.replace));div.querySelector('.ignore').onclick=()=>{ignored.add(word);currentIssues=currentIssues.filter(x=>x.word!==word);render()};host.append(div)})}
 function replaceWord(old,w){fixedText=fixedText.replaceAll(old,w);$('#editor').value=fixedText;currentIssues=currentIssues.filter(x=>x.word!==old);render();updateCounts()}
@@ -273,5 +273,146 @@ function analyzeTolkappiyam(text){
   panel.classList.remove('hidden');
   if(summary)summary.textContent='விதித் தொகுப்புகளை ஏற்ற முடியவில்லை.';
   if(host)host.textContent='ஆறு JSON விதிக் கோப்புகளும் index.html உடன் ஒரே கோப்புறையில் உள்ளனவா எனச் சரிபார்க்கவும்.';
+ });
+}
+
+
+/* நூன்மரபு கணினி மொழியியல் இயந்திரம் – நூற்பா 1–33.
+   Unicode code-point / grapheme analysis; no automatic correction. */
+function analyzeNoonmarabu(inputText){
+ const panel=$('#noonmarabuAnalysis'),summary=$('#noonmarabuSummary'),host=$('#noonmarabuFindings');
+ if(!panel||!summary||!host)return;
+ const text=String(inputText||'').normalize('NFC');
+ const uyir=[...'அஆஇஈஉஊஎஏஐஒஓஔ'];
+ const kuril=[...'அஇஉஎஒ'];
+ const nedil=[...'ஆஈஊஏஐஓஔ'];
+ const mei=[...'கஙசஞடணதநபமயரலவழளறன'];
+ const vallinam=[...'கசடதபற'];
+ const mellinam=[...'ஙஞணநமன'];
+ const idaiyinam=[...'யரலவழள'];
+ const aytham='ஃ';
+ const signs=new Set([...'ாிீுூெேைொோௌ்']);
+ const codepoints=[...text];
+ const chars=codepoints.filter(c=>uyir.includes(c)||mei.includes(c)||c===aytham||signs.has(c));
+ const counts={
+  uyir:codepoints.filter(c=>uyir.includes(c)).length,
+  mei:codepoints.filter(c=>mei.includes(c)).length,
+  aytham:codepoints.filter(c=>c===aytham).length,
+  vallinam:codepoints.filter(c=>vallinam.includes(c)).length,
+  mellinam:codepoints.filter(c=>mellinam.includes(c)).length,
+  idaiyinam:codepoints.filter(c=>idaiyinam.includes(c)).length,
+  kuril:codepoints.filter(c=>kuril.includes(c)).length,
+  nedil:codepoints.filter(c=>nedil.includes(c)).length
+ };
+ const graphemes=typeof Intl!=='undefined'&&Intl.Segmenter
+  ?[...new Intl.Segmenter('ta',{granularity:'grapheme'}).segment(text)].map(x=>x.segment)
+  :codepoints;
+ const orphanSigns=[];
+ graphemes.forEach((g,i)=>{
+  if(signs.has(g[0]))orphanSigns.push({g,index:i+1});
+ });
+ const knownUyirmei=new Set();
+ mei.forEach(m=>{knownUyirmei.add(m);[...'ாிீுூெேைொோௌ'].forEach(s=>knownUyirmei.add(m+s))});
+ const clusterHits=[];
+ const clusterRe=/([கஙசஞடணதநபமயரலவழளறன]்)([கஙசஞடணதநபமயரலவழளறன])/gu;
+ let m;while((m=clusterRe.exec(text))!==null)clusterHits.push(m[0]);
+ const repeatedClusters=[...new Set(clusterHits)];
+ const uyirmeiCount=graphemes.filter(g=>mei.includes(g[0])&&g.length>1&&g[1]!=='்').length;
+ const metrics=[
+  ['உயிரெழுத்துகள்',counts.uyir,'நூற்பா 8'],
+  ['மெய்யெழுத்துகள்',counts.mei,'நூற்பா 9'],
+  ['உயிர்மெய்',uyirmeiCount,'நூற்பா 10, 17–18'],
+  ['ஆய்தம்',counts.aytham,'நூற்பா 2'],
+  ['குறில்',counts.kuril,'மாத்திரை ஆய்வு'],
+  ['நெடில்',counts.nedil,'மாத்திரை ஆய்வு'],
+  ['மெய்ம்மயக்கத் தொடர்கள்',repeatedClusters.length,'நூற்பா 22–30']
+ ];
+ summary.innerHTML=metrics.map(([label,value,ref])=>`<div class="pattern-stat"><strong>${value}</strong><small>${label}<br>${ref}</small></div>`).join('');
+ host.innerHTML='';
+ const add=(title,body,ref,kind='')=>{
+  const el=document.createElement('article');el.className=`pattern-item ${kind}`;
+  const h=document.createElement('strong');h.textContent=title;
+  const p=document.createElement('p');p.textContent=body;
+  const small=document.createElement('p');small.textContent=ref;
+  el.append(h,p,small);host.append(el);
+ };
+ add('எழுத்து வகைப்பாடு',
+  `உயிர் ${counts.uyir}; மெய் ${counts.mei}; ஆய்தம் ${counts.aytham}. மெய்யின வகைகள்: வல்லினம் ${counts.vallinam}, மெல்லினம் ${counts.mellinam}, இடையினம் ${counts.idaiyinam}.`,
+  'தொல்காப்பியம் – நூன்மரபு, நூற்பா 1–2, 8–9, 19–21.','good');
+ add('மாத்திரை அடிப்படையிலான தொடக்கக் கணக்கீடு',
+  `குறில் உயிர்கள் ${counts.kuril} (ஒவ்வொன்றும் 1 மாத்திரை); நெடில் உயிர்கள் ${counts.nedil} (ஒவ்வொன்றும் 2 மாத்திரை). மெய்யெழுத்து ஒவ்வொன்றும் அரை மாத்திரை என மரபு கூறுகிறது. இது உரை முழுவதற்கான prosodic scan அல்ல.`,
+  'நூற்பா 3–7, 11–13; சூழல் சார்ந்த அளபெடை இன்னும் தனியாக ஆய்வு செய்யப்பட வேண்டும்.','');
+ add('எழுத்து வடிவம் மற்றும் புள்ளி',
+  `Unicode grapheme கணக்கில் ${graphemes.length} எழுத்துக் கூறுகள் காணப்படுகின்றன. உயிர்மெய் எழுத்துகள் தனித்த code point ஆக அல்லாமல் மெய் + உயிர்க்குறி சேர்க்கையாகக் குறிக்கப்படுவதால் அவை தனியாக எண்ணப்படுகின்றன.`,
+  'நூற்பா 14–18. Unicode எழுத்துக் குறியீடு மற்றும் தொல்காப்பிய எழுத்து வகை ஒன்றல்ல.','');
+ add('மெய்ம்மயக்கத் தொடர்கள்',
+  repeatedClusters.length?`உரையில் காணப்பட்ட மெய்+மெய் தொடர்கள்: ${repeatedClusters.join(' · ')}. இவை நூற்பா 22–30 அடிப்படையில் மேலாய்வு செய்ய வேண்டிய இடங்கள்; அனுமதி/தடை தீர்ப்பு இங்கு வழங்கப்படவில்லை.`:'உரையில் வெளிப்படையான மெய்+மெய் புள்ளித் தொடர் காணப்படவில்லை.',
+  'நூற்பா 22–30. எல்லா தொடர்களுக்கும் முழுமையான அனுமதி அட்டவணை இன்னும் உருவாக்கப்படவில்லை.','');
+ if(orphanSigns.length){
+  add('சரிபார்க்க வேண்டிய தனித்த உயிர்க்குறிகள்',
+   orphanSigns.slice(0,20).map(x=>`${x.g} (எழுத்துக் கூறு ${x.index})`).join(' · '),
+   'Unicode வடிவமைப்பு எச்சரிக்கை; தானியங்கி திருத்தம் செய்யப்படவில்லை.','warn');
+ }else{
+  add('தனித்த உயிர்க்குறி சோதனை','தனியாக நிற்கும் உயிர்க்குறி/புள்ளிக் குறியீடு கண்டறியப்படவில்லை.','Unicode அமைப்பு சார்ந்த அடிப்படைச் சோதனை.','good');
+ }
+ const unsupported=codepoints.filter(c=>/[\u0B80-\u0BFF]/u.test(c)&&!uyir.includes(c)&&!mei.includes(c)&&c!==aytham&&!signs.has(c));
+ if(unsupported.length)add('கூடுதல் தமிழ் குறியீடுகள்',`சாதாரண எழுத்து அட்டவணைக்கு வெளியே உள்ள குறியீடுகள்: ${[...new Set(unsupported)].join(' ')}. கிரந்த எழுத்துகள், எண்கள் அல்லது பிற குறியீடுகள் இருக்கலாம்.`,'விரிவான எழுத்துப் பட்டியல் ஆதரவு அடுத்த கட்டத்தில் சேர்க்கப்படும்.','');
+ panel.classList.remove('hidden');
+}
+
+
+/* நூன்மரபு 22–30: மெய்ம்மயக்க விதி-அடிப்படையிலான கண்டறிதல்.
+   ஆதார எடுத்துக்காட்டு/விதி பொருத்தம் மட்டுமே; பிழைத் தீர்ப்பு அல்ல. */
+let meiMayakkamDataPromise=null;
+function analyzeMeiMayakkam(inputText){
+ const host=$('#noonmarabuFindings');
+ if(!host)return;
+ if(!meiMayakkamDataPromise){
+  meiMayakkamDataPromise=fetch('noonmarabu_mei_mayakkam_rules.json')
+   .then(r=>{if(!r.ok)throw new Error('noonmarabu_mei_mayakkam_rules.json');return r.json()});
+ }
+ meiMayakkamDataPromise.then(data=>{
+  const text=String(inputText||'').normalize('NFC');
+  const section=document.createElement('section');
+  section.className='pattern-item';
+  const heading=document.createElement('strong');
+  heading.textContent='மெய்ம்மயக்க விதி ஆய்வு · நூற்பா 22–30';
+  section.append(heading);
+  let total=0;
+  data.rules.forEach(rule=>{
+   let hits=[];
+   if(rule.regex){
+    let re;try{re=new RegExp(rule.regex,'gu')}catch{return}
+    hits=[...text.matchAll(re)].map(m=>{
+     const a=Math.max(0,m.index-2),b=Math.min(text.length,m.index+m[0].length+3);
+     return text.slice(a,b).trim();
+    });
+   }else if(rule.type==='grapheme_gemination'){
+    const gs=typeof Intl!=='undefined'&&Intl.Segmenter
+      ?[...new Intl.Segmenter('ta',{granularity:'grapheme'}).segment(text)].map(x=>x.segment)
+      :[...text];
+    for(let i=1;i<gs.length;i++){
+     const a=gs[i-1],b=gs[i],baseA=[...a][0],baseB=[...b][0];
+     if(baseA===baseB&&/[கசடதபறஙஞணநமனயலவள]/u.test(baseA))hits.push(a+b);
+    }
+   }
+   const unique=[...new Set(hits)];
+   if(!unique.length)return;
+   total+=unique.length;
+   const item=document.createElement('p');
+   const caution=rule.status.includes('வரலாற்று')||rule.status.includes('பரந்த');
+   item.textContent=`நூற்பா ${rule.sutra_number} · ${rule.label}: ${unique.join(' · ')}. ${caution?'வரலாற்று/சூழல் சார்ந்த பயன்பாடு; மேலாய்வு தேவை.':'நூற்பா எடுத்துக்காட்டுகளுடன் பொருந்தும் அமைப்பு.'}`;
+   section.append(item);
+  });
+  const note=document.createElement('p');
+  note.textContent=total
+   ?`மொத்தம் ${total} மெய்ம்மயக்கத் தொடர் பொருத்தங்கள். இவை இலக்கணப் பிழைகள் என்று பொருளல்ல; நூற்பா மற்றும் உரைச் சூழலுடன் ஆய்வு செய்ய வேண்டியவை.`
+   :'குறிப்பிட்ட மெய்ம்மயக்க விதிகளுடன் பொருந்தும் தொடர் இந்த உரையில் கண்டறியப்படவில்லை. இதனால் உரை பிழையற்றது என்று முடிவு செய்ய முடியாது.';
+  section.append(note);
+  host.append(section);
+ }).catch(()=>{
+  const item=document.createElement('article');item.className='pattern-item';
+  item.textContent='மெய்ம்மயக்க விதித் தரவை ஏற்ற முடியவில்லை. noonmarabu_mei_mayakkam_rules.json கோப்பு சரியான இடத்தில் உள்ளதா எனச் சரிபார்க்கவும்.';
+  host.append(item);
  });
 }

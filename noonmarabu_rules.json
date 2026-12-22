@@ -1,0 +1,273 @@
+{
+  "module": "noonmarabu",
+  "title": "தொல்காப்பியம் – எழுத்ததிகாரம் – நூன்மரபு",
+  "sutra_range": "1–33",
+  "source": "tolkappiyam_part1.json; user-provided Nacciṉārkkiṉiyar commentary edition",
+  "source_status": "சூத்திர எண்ணிக்கை/பகுப்பு அடிப்படையில் இணைக்கப்பட்டது; ஒவ்வொரு விதியின் துல்லியமான செயலாக்க எல்லை ஆய்வில் உள்ளது.",
+  "rules": [
+    {
+      "sutra_number": 1,
+      "topic": "எழுத்தின் அடிப்படை வரையறை மற்றும் எண்ணிக்கை",
+      "computational_category": "inventory",
+      "implementation_note": "முதன்மை எழுத்துகள்/சார்பெழுத்துகள் எண்ணிக்கை; Unicode code points-ஐ நேரடியாகத் தொல்காப்பிய எழுத்து எண்ணிக்கையாகக் கருதாது.",
+      "implemented": true,
+      "auto_correction": false
+    },
+    {
+      "sutra_number": 2,
+      "topic": "சார்பெழுத்துகளின் வகை",
+      "computational_category": "dependent_letters",
+      "implementation_note": "குற்றியலிகரம், குற்றியலுகரம், ஆய்தம் ஆகியவற்றை சார்பெழுத்து/சிறப்புக் குறியீடுகளாகக் குறிப்பிடுதல்.",
+      "implemented": true,
+      "auto_correction": false
+    },
+    {
+      "sutra_number": 3,
+      "topic": "குறில் உயிர்களின் அளவு",
+      "computational_category": "matra",
+      "implementation_note": "அ இ உ எ ஒ ஆகியவற்றை ஒரு மாத்திரை என அடையாளம் காணுதல்.",
+      "implemented": true,
+      "auto_correction": false
+    },
+    {
+      "sutra_number": 4,
+      "topic": "நெடில் உயிர்களின் அளவு",
+      "computational_category": "matra",
+      "implementation_note": "ஆ ஈ ஊ ஏ ஐ ஓ ஔ ஆகியவற்றை இரு மாத்திரை என அடையாளம் காணுதல்.",
+      "implemented": true,
+      "auto_correction": false
+    },
+    {
+      "sutra_number": 5,
+      "topic": "மூவளபு வரம்பு",
+      "computational_category": "matra",
+      "implementation_note": "மூன்று மாத்திரை ஒலிப்பு தனி எழுத்தாகக் கருதப்படாது; அளபெடை சூழல் ஆய்வு தேவை.",
+      "implemented": false,
+      "auto_correction": false
+    },
+    {
+      "sutra_number": 6,
+      "topic": "நீட்டம் மற்றும் அளபெடை",
+      "computational_category": "matra",
+      "implementation_note": "நீட்டம் வேண்டிய இடங்களில் அளபெடை இருப்பதைச் சூழலுடன் ஆய்வு செய்தல்.",
+      "implemented": false,
+      "auto_correction": false
+    },
+    {
+      "sutra_number": 7,
+      "topic": "மாத்திரை அளவீட்டு மரபு",
+      "computational_category": "matra",
+      "implementation_note": "கண்ணிமை/நொடி உவமை சார்ந்த மாத்திரை அடிப்படை; கால அளவை ஒலியியல் தரவுடன் இணைக்க வேண்டியது.",
+      "implemented": false,
+      "auto_correction": false
+    },
+    {
+      "sutra_number": 8,
+      "topic": "பன்னிரண்டு உயிரெழுத்துகள்",
+      "computational_category": "inventory",
+      "implementation_note": "அகரம் முதல் ஔகாரம் வரை 12 உயிர்களை வகைப்படுத்துதல்.",
+      "implemented": true,
+      "auto_correction": false
+    },
+    {
+      "sutra_number": 9,
+      "topic": "பதினெட்டு மெய்யெழுத்துகள்",
+      "computational_category": "inventory",
+      "implementation_note": "க் முதல் ன் வரை 18 மெய்களை வகைப்படுத்துதல்.",
+      "implemented": true,
+      "auto_correction": false
+    },
+    {
+      "sutra_number": 10,
+      "topic": "மெய்யுடன் உயிர் சேரும் இயல்பு",
+      "computational_category": "uyirmei",
+      "implementation_note": "மெய் + உயிர்க்குறி சேர்க்கையால் உயிர்மெய் உருவாகும் வடிவியல் பகுப்பாய்வு.",
+      "implemented": true,
+      "auto_correction": false
+    },
+    {
+      "sutra_number": 11,
+      "topic": "மெய்யெழுத்தின் அரை மாத்திரை",
+      "computational_category": "matra",
+      "implementation_note": "மெய்யெழுத்தின் அடிப்படை மாத்திரை 0.5 என கணக்கிடுதல்.",
+      "implemented": true,
+      "auto_correction": false
+    },
+    {
+      "sutra_number": 12,
+      "topic": "மாத்திரை நிலை",
+      "computational_category": "matra",
+      "implementation_note": "மெய் மற்றும் பிற ஒலியியல் கூறுகளின் அளவு வேறுபாடுகளைப் பதிவு செய்தல்.",
+      "implemented": false,
+      "auto_correction": false
+    },
+    {
+      "sutra_number": 13,
+      "topic": "மகரக் குறுக்கம்",
+      "computational_category": "phonology",
+      "implementation_note": "மகரக் குறுக்கம் போன்ற சூழல் சார்ந்த மாற்றங்களை எதிர்கால ஒலியியல் விதியாக மாதிரியாக்குதல்.",
+      "implemented": false,
+      "auto_correction": false
+    },
+    {
+      "sutra_number": 14,
+      "topic": "மெய்யின் புள்ளி வடிவம்",
+      "computational_category": "orthography",
+      "implementation_note": "புள்ளி குறியீடு (்) மூலம் மெய்யெழுத்தை அடையாளம் காணுதல்.",
+      "implemented": true,
+      "auto_correction": false
+    },
+    {
+      "sutra_number": 15,
+      "topic": "மெய்யின் இயற்கை",
+      "computational_category": "orthography",
+      "implementation_note": "புள்ளியுடன் நிற்கும் மெய் வடிவத்தை அடையாளம் காணுதல்.",
+      "implemented": true,
+      "auto_correction": false
+    },
+    {
+      "sutra_number": 16,
+      "topic": "எகர/ஒகர வடிவம்",
+      "computational_category": "orthography",
+      "implementation_note": "எ/ஒ குறில் வடிவங்களின் வரலாற்று/எழுத்தியல் குறிப்பு; நவீன Unicode வழக்கில் நேரடி பிழை விதி அல்ல.",
+      "implemented": false,
+      "auto_correction": false
+    },
+    {
+      "sutra_number": 17,
+      "topic": "புள்ளியில்லா மெய்",
+      "computational_category": "orthography",
+      "implementation_note": "புள்ளி நீங்கிய மெய் உயிர்மெய் வடிவத்தை உருவாக்கும் என்ற கருத்தை எழுத்துக் கூறு பிரிப்பில் பயன்படுத்துதல்.",
+      "implemented": true,
+      "auto_correction": false
+    },
+    {
+      "sutra_number": 18,
+      "topic": "மெய்வழி உயிர் தோன்றல்",
+      "computational_category": "uyirmei",
+      "implementation_note": "மெய்யுடன் உயிர் குறி இணைந்த உயிர்மெய் grapheme-ஐ அடையாளம் காணுதல்.",
+      "implemented": true,
+      "auto_correction": false
+    },
+    {
+      "sutra_number": 19,
+      "topic": "வல்லின வகை",
+      "computational_category": "consonant_class",
+      "implementation_note": "க ச ட த ப ற ஆகிய ஆறு வல்லினங்களை வகைப்படுத்துதல்.",
+      "implemented": true,
+      "auto_correction": false
+    },
+    {
+      "sutra_number": 20,
+      "topic": "மெல்லின வகை",
+      "computational_category": "consonant_class",
+      "implementation_note": "ங ஞ ண ந ம ன ஆகிய ஆறு மெல்லினங்களை வகைப்படுத்துதல்.",
+      "implemented": true,
+      "auto_correction": false
+    },
+    {
+      "sutra_number": 21,
+      "topic": "இடையின வகை",
+      "computational_category": "consonant_class",
+      "implementation_note": "ய ர ல வ ழ ள ஆகிய ஆறு இடையினங்களை வகைப்படுத்துதல்.",
+      "implemented": true,
+      "auto_correction": false
+    },
+    {
+      "sutra_number": 22,
+      "topic": "மெய்ம்மயக்கத்தின் பொதுநிலை",
+      "computational_category": "mei_mayakkam",
+      "implementation_note": "மெய்+மெய் தொடரை கண்டறிந்து ஆய்வுக்காகக் குறித்தல்; முழு அனுமதி அட்டவணை தனியாக வேண்டும்.",
+      "implemented": true,
+      "auto_correction": false
+    },
+    {
+      "sutra_number": 23,
+      "topic": "ட/ற/ல/ள முன்னர் மெய்கள்",
+      "computational_category": "mei_mayakkam",
+      "implementation_note": "நூற்பா 23-இன் வரையறுக்கப்பட்ட மெய்ம்மயக்க அமைப்புகளை எதிர்கால விதியாக்குதல்.",
+      "implemented": false,
+      "auto_correction": false
+    },
+    {
+      "sutra_number": 24,
+      "topic": "ல/ள முன்னர் வரும் மெய்கள்",
+      "computational_category": "mei_mayakkam",
+      "implementation_note": "ல/ள தொடர்பான மெய்ம்மயக்கத்தைச் சூழலுடன் ஆய்வு செய்தல்.",
+      "implemented": false,
+      "auto_correction": false
+    },
+    {
+      "sutra_number": 25,
+      "topic": "மெல்லின முன்னர் இன மெய்கள்",
+      "computational_category": "mei_mayakkam",
+      "implementation_note": "ஙஞணநமன முன்னர் வரும் இன மெய் அமைப்புகளை ஆய்வு செய்தல்.",
+      "implemented": false,
+      "auto_correction": false
+    },
+    {
+      "sutra_number": 26,
+      "topic": "ண/ன முன்னர் வரும் மெய்கள்",
+      "computational_category": "mei_mayakkam",
+      "implementation_note": "ண/ன தொடர்பான அனுமதிக்கப்பட்ட மெய்ம்மயக்க அமைப்புகளை ஆய்வு செய்தல்.",
+      "implemented": false,
+      "auto_correction": false
+    },
+    {
+      "sutra_number": 27,
+      "topic": "ஞ/ந/ம/வ முன்னர் யகரம்",
+      "computational_category": "mei_mayakkam",
+      "implementation_note": "யகரம் தொடர்பான குறிப்பிட்ட மெய்ம்மயக்கத்தை ஆய்வு செய்தல்.",
+      "implemented": false,
+      "auto_correction": false
+    },
+    {
+      "sutra_number": 28,
+      "topic": "மகரம் முன்னர் வகரம்",
+      "computational_category": "mei_mayakkam",
+      "implementation_note": "மகரத் தொடரில் வகரம் தோன்றும் அமைப்பை ஆய்வு செய்தல்.",
+      "implemented": false,
+      "auto_correction": false
+    },
+    {
+      "sutra_number": 29,
+      "topic": "ய/ர/ழ முன்னர் மெய்கள்",
+      "computational_category": "mei_mayakkam",
+      "implementation_note": "யரழ முன்னர் மெய் வரிசைகளை ஆய்வு செய்தல்.",
+      "implemented": false,
+      "auto_correction": false
+    },
+    {
+      "sutra_number": 30,
+      "topic": "மெய்நிலை சுட்டல்",
+      "computational_category": "mei_mayakkam",
+      "implementation_note": "மெய்நிலைச் சுட்டு/மெய்ம்மயக்கத் தொடரை வகைப்படுத்துதல்.",
+      "implemented": false,
+      "auto_correction": false
+    },
+    {
+      "sutra_number": 31,
+      "topic": "அ/இ/உ சுட்டெழுத்துகள்",
+      "computational_category": "deixis",
+      "implementation_note": "அ, இ, உ சுட்டு கூறுகளைக் கொண்ட சொற்களை அடையாளம் காணுதல்.",
+      "implemented": true,
+      "auto_correction": false
+    },
+    {
+      "sutra_number": 32,
+      "topic": "ஆ/ஏ/ஓ வினா எழுத்துகள்",
+      "computational_category": "interrogative",
+      "implementation_note": "ஆ, ஏ, ஓ வினா கூறுகளைக் கொண்ட வடிவங்களை அடையாளம் காணுதல்.",
+      "implemented": true,
+      "auto_correction": false
+    },
+    {
+      "sutra_number": 33,
+      "topic": "அளபெடை மற்றும் ஒற்றிசை நீடல்",
+      "computational_category": "prosody",
+      "implementation_note": "அளபெடை/ஒற்றிசை நீடலை prosodic layer-இல் ஆய்வு செய்தல்.",
+      "implemented": false,
+      "auto_correction": false
+    }
+  ]
+}
