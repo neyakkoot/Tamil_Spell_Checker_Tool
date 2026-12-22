@@ -1,0 +1,383 @@
+{
+  "module": "punarchi_rules",
+  "title": "புணர்ச்சி விதிகள்",
+  "description": "சொற்கள் புணரும்போது நிகழும் பொதுவான மாற்றங்கள்.",
+  "source_parts": [
+    "tolkappiyam_பாகம்1.json"
+  ],
+  "sutra_range": "103–142",
+  "rules": [
+    {
+      "rule_id": "punarchi_rules_103",
+      "sutra_number": 103,
+      "source_part": "பாகம் 1",
+      "source_ref": "tolkappiyam_part1.json#sutra-103",
+      "status": "ஆய்வு நிலுவையில்",
+      "auto_apply": false,
+      "note": "நூற்பா மற்றும் நச்சினார்க்கினியர் உரை, எடுத்துக்காட்டுகள், நவீன வழக்குப் பொருத்தம் ஆகியவை ஆய்வு செய்த பின்னரே செயல்படுத்த வேண்டும்."
+    },
+    {
+      "rule_id": "punarchi_rules_104",
+      "sutra_number": 104,
+      "source_part": "பாகம் 1",
+      "source_ref": "tolkappiyam_part1.json#sutra-104",
+      "status": "ஆய்வு நிலுவையில்",
+      "auto_apply": false,
+      "note": "நூற்பா மற்றும் நச்சினார்க்கினியர் உரை, எடுத்துக்காட்டுகள், நவீன வழக்குப் பொருத்தம் ஆகியவை ஆய்வு செய்த பின்னரே செயல்படுத்த வேண்டும்."
+    },
+    {
+      "rule_id": "punarchi_rules_105",
+      "sutra_number": 105,
+      "source_part": "பாகம் 1",
+      "source_ref": "tolkappiyam_part1.json#sutra-105",
+      "status": "ஆய்வு நிலுவையில்",
+      "auto_apply": false,
+      "note": "நூற்பா மற்றும் நச்சினார்க்கினியர் உரை, எடுத்துக்காட்டுகள், நவீன வழக்குப் பொருத்தம் ஆகியவை ஆய்வு செய்த பின்னரே செயல்படுத்த வேண்டும்."
+    },
+    {
+      "rule_id": "punarchi_rules_106",
+      "sutra_number": 106,
+      "source_part": "பாகம் 1",
+      "source_ref": "tolkappiyam_part1.json#sutra-106",
+      "status": "ஆய்வு நிலுவையில்",
+      "auto_apply": false,
+      "note": "நூற்பா மற்றும் நச்சினார்க்கினியர் உரை, எடுத்துக்காட்டுகள், நவீன வழக்குப் பொருத்தம் ஆகியவை ஆய்வு செய்த பின்னரே செயல்படுத்த வேண்டும்."
+    },
+    {
+      "rule_id": "punarchi_rules_107",
+      "sutra_number": 107,
+      "source_part": "பாகம் 1",
+      "source_ref": "tolkappiyam_part1.json#sutra-107",
+      "status": "ஆய்வு நிலுவையில்",
+      "auto_apply": false,
+      "note": "நூற்பா மற்றும் நச்சினார்க்கினியர் உரை, எடுத்துக்காட்டுகள், நவீன வழக்குப் பொருத்தம் ஆகியவை ஆய்வு செய்த பின்னரே செயல்படுத்த வேண்டும்."
+    },
+    {
+      "rule_id": "punarchi_rules_108",
+      "sutra_number": 108,
+      "source_part": "பாகம் 1",
+      "source_ref": "tolkappiyam_part1.json#sutra-108",
+      "status": "ஆய்வு நிலுவையில்",
+      "auto_apply": false,
+      "note": "நூற்பா மற்றும் நச்சினார்க்கினியர் உரை, எடுத்துக்காட்டுகள், நவீன வழக்குப் பொருத்தம் ஆகியவை ஆய்வு செய்த பின்னரே செயல்படுத்த வேண்டும்."
+    },
+    {
+      "rule_id": "punarchi_rules_109",
+      "sutra_number": 109,
+      "source_part": "பாகம் 1",
+      "source_ref": "tolkappiyam_part1.json#sutra-109",
+      "status": "ஆய்வு நிலுவையில்",
+      "auto_apply": false,
+      "note": "நூற்பா மற்றும் நச்சினார்க்கினியர் உரை, எடுத்துக்காட்டுகள், நவீன வழக்குப் பொருத்தம் ஆகியவை ஆய்வு செய்த பின்னரே செயல்படுத்த வேண்டும்."
+    },
+    {
+      "rule_id": "punarchi_rules_110",
+      "sutra_number": 110,
+      "source_part": "பாகம் 1",
+      "source_ref": "tolkappiyam_part1.json#sutra-110",
+      "status": "ஆய்வு நிலுவையில்",
+      "auto_apply": false,
+      "note": "நூற்பா மற்றும் நச்சினார்க்கினியர் உரை, எடுத்துக்காட்டுகள், நவீன வழக்குப் பொருத்தம் ஆகியவை ஆய்வு செய்த பின்னரே செயல்படுத்த வேண்டும்."
+    },
+    {
+      "rule_id": "punarchi_rules_111",
+      "sutra_number": 111,
+      "source_part": "பாகம் 1",
+      "source_ref": "tolkappiyam_part1.json#sutra-111",
+      "status": "ஆய்வு நிலுவையில்",
+      "auto_apply": false,
+      "note": "நூற்பா மற்றும் நச்சினார்க்கினியர் உரை, எடுத்துக்காட்டுகள், நவீன வழக்குப் பொருத்தம் ஆகியவை ஆய்வு செய்த பின்னரே செயல்படுத்த வேண்டும்."
+    },
+    {
+      "rule_id": "punarchi_rules_112",
+      "sutra_number": 112,
+      "source_part": "பாகம் 1",
+      "source_ref": "tolkappiyam_part1.json#sutra-112",
+      "status": "ஆய்வு நிலுவையில்",
+      "auto_apply": false,
+      "note": "நூற்பா மற்றும் நச்சினார்க்கினியர் உரை, எடுத்துக்காட்டுகள், நவீன வழக்குப் பொருத்தம் ஆகியவை ஆய்வு செய்த பின்னரே செயல்படுத்த வேண்டும்."
+    },
+    {
+      "rule_id": "punarchi_rules_113",
+      "sutra_number": 113,
+      "source_part": "பாகம் 1",
+      "source_ref": "tolkappiyam_part1.json#sutra-113",
+      "status": "ஆய்வு நிலுவையில்",
+      "auto_apply": false,
+      "note": "நூற்பா மற்றும் நச்சினார்க்கினியர் உரை, எடுத்துக்காட்டுகள், நவீன வழக்குப் பொருத்தம் ஆகியவை ஆய்வு செய்த பின்னரே செயல்படுத்த வேண்டும்."
+    },
+    {
+      "rule_id": "punarchi_rules_114",
+      "sutra_number": 114,
+      "source_part": "பாகம் 1",
+      "source_ref": "tolkappiyam_part1.json#sutra-114",
+      "status": "ஆய்வு நிலுவையில்",
+      "auto_apply": false,
+      "note": "நூற்பா மற்றும் நச்சினார்க்கினியர் உரை, எடுத்துக்காட்டுகள், நவீன வழக்குப் பொருத்தம் ஆகியவை ஆய்வு செய்த பின்னரே செயல்படுத்த வேண்டும்."
+    },
+    {
+      "rule_id": "punarchi_rules_115",
+      "sutra_number": 115,
+      "source_part": "பாகம் 1",
+      "source_ref": "tolkappiyam_part1.json#sutra-115",
+      "status": "ஆய்வு நிலுவையில்",
+      "auto_apply": false,
+      "note": "நூற்பா மற்றும் நச்சினார்க்கினியர் உரை, எடுத்துக்காட்டுகள், நவீன வழக்குப் பொருத்தம் ஆகியவை ஆய்வு செய்த பின்னரே செயல்படுத்த வேண்டும்."
+    },
+    {
+      "rule_id": "punarchi_rules_116",
+      "sutra_number": 116,
+      "source_part": "பாகம் 1",
+      "source_ref": "tolkappiyam_part1.json#sutra-116",
+      "status": "ஆய்வு நிலுவையில்",
+      "auto_apply": false,
+      "note": "நூற்பா மற்றும் நச்சினார்க்கினியர் உரை, எடுத்துக்காட்டுகள், நவீன வழக்குப் பொருத்தம் ஆகியவை ஆய்வு செய்த பின்னரே செயல்படுத்த வேண்டும்."
+    },
+    {
+      "rule_id": "punarchi_rules_117",
+      "sutra_number": 117,
+      "source_part": "பாகம் 1",
+      "source_ref": "tolkappiyam_part1.json#sutra-117",
+      "status": "ஆய்வு நிலுவையில்",
+      "auto_apply": false,
+      "note": "நூற்பா மற்றும் நச்சினார்க்கினியர் உரை, எடுத்துக்காட்டுகள், நவீன வழக்குப் பொருத்தம் ஆகியவை ஆய்வு செய்த பின்னரே செயல்படுத்த வேண்டும்."
+    },
+    {
+      "rule_id": "punarchi_rules_118",
+      "sutra_number": 118,
+      "source_part": "பாகம் 1",
+      "source_ref": "tolkappiyam_part1.json#sutra-118",
+      "status": "ஆய்வு நிலுவையில்",
+      "auto_apply": false,
+      "note": "நூற்பா மற்றும் நச்சினார்க்கினியர் உரை, எடுத்துக்காட்டுகள், நவீன வழக்குப் பொருத்தம் ஆகியவை ஆய்வு செய்த பின்னரே செயல்படுத்த வேண்டும்."
+    },
+    {
+      "rule_id": "punarchi_rules_119",
+      "sutra_number": 119,
+      "source_part": "பாகம் 1",
+      "source_ref": "tolkappiyam_part1.json#sutra-119",
+      "status": "ஆய்வு நிலுவையில்",
+      "auto_apply": false,
+      "note": "நூற்பா மற்றும் நச்சினார்க்கினியர் உரை, எடுத்துக்காட்டுகள், நவீன வழக்குப் பொருத்தம் ஆகியவை ஆய்வு செய்த பின்னரே செயல்படுத்த வேண்டும்."
+    },
+    {
+      "rule_id": "punarchi_rules_120",
+      "sutra_number": 120,
+      "source_part": "பாகம் 1",
+      "source_ref": "tolkappiyam_part1.json#sutra-120",
+      "status": "ஆய்வு நிலுவையில்",
+      "auto_apply": false,
+      "note": "நூற்பா மற்றும் நச்சினார்க்கினியர் உரை, எடுத்துக்காட்டுகள், நவீன வழக்குப் பொருத்தம் ஆகியவை ஆய்வு செய்த பின்னரே செயல்படுத்த வேண்டும்."
+    },
+    {
+      "rule_id": "punarchi_rules_121",
+      "sutra_number": 121,
+      "source_part": "பாகம் 1",
+      "source_ref": "tolkappiyam_part1.json#sutra-121",
+      "status": "ஆய்வு நிலுவையில்",
+      "auto_apply": false,
+      "note": "நூற்பா மற்றும் நச்சினார்க்கினியர் உரை, எடுத்துக்காட்டுகள், நவீன வழக்குப் பொருத்தம் ஆகியவை ஆய்வு செய்த பின்னரே செயல்படுத்த வேண்டும்."
+    },
+    {
+      "rule_id": "punarchi_rules_122",
+      "sutra_number": 122,
+      "source_part": "பாகம் 1",
+      "source_ref": "tolkappiyam_part1.json#sutra-122",
+      "status": "ஆய்வு நிலுவையில்",
+      "auto_apply": false,
+      "note": "நூற்பா மற்றும் நச்சினார்க்கினியர் உரை, எடுத்துக்காட்டுகள், நவீன வழக்குப் பொருத்தம் ஆகியவை ஆய்வு செய்த பின்னரே செயல்படுத்த வேண்டும்."
+    },
+    {
+      "rule_id": "punarchi_rules_123",
+      "sutra_number": 123,
+      "source_part": "பாகம் 1",
+      "source_ref": "tolkappiyam_part1.json#sutra-123",
+      "status": "ஆய்வு நிலுவையில்",
+      "auto_apply": false,
+      "note": "நூற்பா மற்றும் நச்சினார்க்கினியர் உரை, எடுத்துக்காட்டுகள், நவீன வழக்குப் பொருத்தம் ஆகியவை ஆய்வு செய்த பின்னரே செயல்படுத்த வேண்டும்."
+    },
+    {
+      "rule_id": "punarchi_rules_124",
+      "sutra_number": 124,
+      "source_part": "பாகம் 1",
+      "source_ref": "tolkappiyam_part1.json#sutra-124",
+      "status": "ஆய்வு நிலுவையில்",
+      "auto_apply": false,
+      "note": "நூற்பா மற்றும் நச்சினார்க்கினியர் உரை, எடுத்துக்காட்டுகள், நவீன வழக்குப் பொருத்தம் ஆகியவை ஆய்வு செய்த பின்னரே செயல்படுத்த வேண்டும்."
+    },
+    {
+      "rule_id": "punarchi_rules_125",
+      "sutra_number": 125,
+      "source_part": "பாகம் 1",
+      "source_ref": "tolkappiyam_part1.json#sutra-125",
+      "status": "ஆய்வு நிலுவையில்",
+      "auto_apply": false,
+      "note": "நூற்பா மற்றும் நச்சினார்க்கினியர் உரை, எடுத்துக்காட்டுகள், நவீன வழக்குப் பொருத்தம் ஆகியவை ஆய்வு செய்த பின்னரே செயல்படுத்த வேண்டும்."
+    },
+    {
+      "rule_id": "punarchi_rules_126",
+      "sutra_number": 126,
+      "source_part": "பாகம் 1",
+      "source_ref": "tolkappiyam_part1.json#sutra-126",
+      "status": "ஆய்வு நிலுவையில்",
+      "auto_apply": false,
+      "note": "நூற்பா மற்றும் நச்சினார்க்கினியர் உரை, எடுத்துக்காட்டுகள், நவீன வழக்குப் பொருத்தம் ஆகியவை ஆய்வு செய்த பின்னரே செயல்படுத்த வேண்டும்."
+    },
+    {
+      "rule_id": "punarchi_rules_127",
+      "sutra_number": 127,
+      "source_part": "பாகம் 1",
+      "source_ref": "tolkappiyam_part1.json#sutra-127",
+      "status": "ஆய்வு நிலுவையில்",
+      "auto_apply": false,
+      "note": "நூற்பா மற்றும் நச்சினார்க்கினியர் உரை, எடுத்துக்காட்டுகள், நவீன வழக்குப் பொருத்தம் ஆகியவை ஆய்வு செய்த பின்னரே செயல்படுத்த வேண்டும்."
+    },
+    {
+      "rule_id": "punarchi_rules_128",
+      "sutra_number": 128,
+      "source_part": "பாகம் 1",
+      "source_ref": "tolkappiyam_part1.json#sutra-128",
+      "status": "ஆய்வு நிலுவையில்",
+      "auto_apply": false,
+      "note": "நூற்பா மற்றும் நச்சினார்க்கினியர் உரை, எடுத்துக்காட்டுகள், நவீன வழக்குப் பொருத்தம் ஆகியவை ஆய்வு செய்த பின்னரே செயல்படுத்த வேண்டும்."
+    },
+    {
+      "rule_id": "punarchi_rules_129",
+      "sutra_number": 129,
+      "source_part": "பாகம் 1",
+      "source_ref": "tolkappiyam_part1.json#sutra-129",
+      "status": "ஆய்வு நிலுவையில்",
+      "auto_apply": false,
+      "note": "நூற்பா மற்றும் நச்சினார்க்கினியர் உரை, எடுத்துக்காட்டுகள், நவீன வழக்குப் பொருத்தம் ஆகியவை ஆய்வு செய்த பின்னரே செயல்படுத்த வேண்டும்."
+    },
+    {
+      "rule_id": "punarchi_rules_130",
+      "sutra_number": 130,
+      "source_part": "பாகம் 1",
+      "source_ref": "tolkappiyam_part1.json#sutra-130",
+      "status": "ஆய்வு நிலுவையில்",
+      "auto_apply": false,
+      "note": "நூற்பா மற்றும் நச்சினார்க்கினியர் உரை, எடுத்துக்காட்டுகள், நவீன வழக்குப் பொருத்தம் ஆகியவை ஆய்வு செய்த பின்னரே செயல்படுத்த வேண்டும்."
+    },
+    {
+      "rule_id": "punarchi_rules_131",
+      "sutra_number": 131,
+      "source_part": "பாகம் 1",
+      "source_ref": "tolkappiyam_part1.json#sutra-131",
+      "status": "ஆய்வு நிலுவையில்",
+      "auto_apply": false,
+      "note": "நூற்பா மற்றும் நச்சினார்க்கினியர் உரை, எடுத்துக்காட்டுகள், நவீன வழக்குப் பொருத்தம் ஆகியவை ஆய்வு செய்த பின்னரே செயல்படுத்த வேண்டும்."
+    },
+    {
+      "rule_id": "punarchi_rules_132",
+      "sutra_number": 132,
+      "source_part": "பாகம் 1",
+      "source_ref": "tolkappiyam_part1.json#sutra-132",
+      "status": "ஆய்வு நிலுவையில்",
+      "auto_apply": false,
+      "note": "நூற்பா மற்றும் நச்சினார்க்கினியர் உரை, எடுத்துக்காட்டுகள், நவீன வழக்குப் பொருத்தம் ஆகியவை ஆய்வு செய்த பின்னரே செயல்படுத்த வேண்டும்."
+    },
+    {
+      "rule_id": "punarchi_rules_133",
+      "sutra_number": 133,
+      "source_part": "பாகம் 1",
+      "source_ref": "tolkappiyam_part1.json#sutra-133",
+      "status": "ஆய்வு நிலுவையில்",
+      "auto_apply": false,
+      "note": "நூற்பா மற்றும் நச்சினார்க்கினியர் உரை, எடுத்துக்காட்டுகள், நவீன வழக்குப் பொருத்தம் ஆகியவை ஆய்வு செய்த பின்னரே செயல்படுத்த வேண்டும்."
+    },
+    {
+      "rule_id": "punarchi_rules_134",
+      "sutra_number": 134,
+      "source_part": "பாகம் 1",
+      "source_ref": "tolkappiyam_part1.json#sutra-134",
+      "status": "ஆய்வு நிலுவையில்",
+      "auto_apply": false,
+      "note": "நூற்பா மற்றும் நச்சினார்க்கினியர் உரை, எடுத்துக்காட்டுகள், நவீன வழக்குப் பொருத்தம் ஆகியவை ஆய்வு செய்த பின்னரே செயல்படுத்த வேண்டும்."
+    },
+    {
+      "rule_id": "punarchi_rules_135",
+      "sutra_number": 135,
+      "source_part": "பாகம் 1",
+      "source_ref": "tolkappiyam_part1.json#sutra-135",
+      "status": "ஆய்வு நிலுவையில்",
+      "auto_apply": false,
+      "note": "நூற்பா மற்றும் நச்சினார்க்கினியர் உரை, எடுத்துக்காட்டுகள், நவீன வழக்குப் பொருத்தம் ஆகியவை ஆய்வு செய்த பின்னரே செயல்படுத்த வேண்டும்."
+    },
+    {
+      "rule_id": "punarchi_rules_136",
+      "sutra_number": 136,
+      "source_part": "பாகம் 1",
+      "source_ref": "tolkappiyam_part1.json#sutra-136",
+      "status": "ஆய்வு நிலுவையில்",
+      "auto_apply": false,
+      "note": "நூற்பா மற்றும் நச்சினார்க்கினியர் உரை, எடுத்துக்காட்டுகள், நவீன வழக்குப் பொருத்தம் ஆகியவை ஆய்வு செய்த பின்னரே செயல்படுத்த வேண்டும்."
+    },
+    {
+      "rule_id": "punarchi_rules_137",
+      "sutra_number": 137,
+      "source_part": "பாகம் 1",
+      "source_ref": "tolkappiyam_part1.json#sutra-137",
+      "status": "ஆய்வு நிலுவையில்",
+      "auto_apply": false,
+      "note": "நூற்பா மற்றும் நச்சினார்க்கினியர் உரை, எடுத்துக்காட்டுகள், நவீன வழக்குப் பொருத்தம் ஆகியவை ஆய்வு செய்த பின்னரே செயல்படுத்த வேண்டும்."
+    },
+    {
+      "rule_id": "punarchi_rules_138",
+      "sutra_number": 138,
+      "source_part": "பாகம் 1",
+      "source_ref": "tolkappiyam_part1.json#sutra-138",
+      "status": "ஆய்வு நிலுவையில்",
+      "auto_apply": false,
+      "note": "நூற்பா மற்றும் நச்சினார்க்கினியர் உரை, எடுத்துக்காட்டுகள், நவீன வழக்குப் பொருத்தம் ஆகியவை ஆய்வு செய்த பின்னரே செயல்படுத்த வேண்டும்."
+    },
+    {
+      "rule_id": "punarchi_rules_139",
+      "sutra_number": 139,
+      "source_part": "பாகம் 1",
+      "source_ref": "tolkappiyam_part1.json#sutra-139",
+      "status": "ஆய்வு நிலுவையில்",
+      "auto_apply": false,
+      "note": "நூற்பா மற்றும் நச்சினார்க்கினியர் உரை, எடுத்துக்காட்டுகள், நவீன வழக்குப் பொருத்தம் ஆகியவை ஆய்வு செய்த பின்னரே செயல்படுத்த வேண்டும்."
+    },
+    {
+      "rule_id": "punarchi_rules_140",
+      "sutra_number": 140,
+      "source_part": "பாகம் 1",
+      "source_ref": "tolkappiyam_part1.json#sutra-140",
+      "status": "ஆய்வு நிலுவையில்",
+      "auto_apply": false,
+      "note": "நூற்பா மற்றும் நச்சினார்க்கினியர் உரை, எடுத்துக்காட்டுகள், நவீன வழக்குப் பொருத்தம் ஆகியவை ஆய்வு செய்த பின்னரே செயல்படுத்த வேண்டும்."
+    },
+    {
+      "rule_id": "punarchi_rules_141",
+      "sutra_number": 141,
+      "source_part": "பாகம் 1",
+      "source_ref": "tolkappiyam_part1.json#sutra-141",
+      "status": "ஆய்வு நிலுவையில்",
+      "auto_apply": false,
+      "note": "நூற்பா மற்றும் நச்சினார்க்கினியர் உரை, எடுத்துக்காட்டுகள், நவீன வழக்குப் பொருத்தம் ஆகியவை ஆய்வு செய்த பின்னரே செயல்படுத்த வேண்டும்."
+    },
+    {
+      "rule_id": "punarchi_rules_142",
+      "sutra_number": 142,
+      "source_part": "பாகம் 1",
+      "source_ref": "tolkappiyam_part1.json#sutra-142",
+      "status": "ஆய்வு நிலுவையில்",
+      "auto_apply": false,
+      "note": "நூற்பா மற்றும் நச்சினார்க்கினியர் உரை, எடுத்துக்காட்டுகள், நவீன வழக்குப் பொருத்தம் ஆகியவை ஆய்வு செய்த பின்னரே செயல்படுத்த வேண்டும்."
+    }
+  ],
+  "implementation_policy": {
+    "default": "suggestion_only",
+    "auto_correction_allowed": false,
+    "required_validation": [
+      "நூற்பா உரை",
+      "நச்சினார்க்கினியர் உரை",
+      "மூல எடுத்துக்காட்டு",
+      "விதியின் எல்லை/விலக்கு",
+      "நவீன எழுத்துவழக்குப் பொருத்தம்"
+    ],
+    "confidence": "not_assessed"
+  }
+}

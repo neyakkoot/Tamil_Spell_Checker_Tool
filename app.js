@@ -75,3 +75,98 @@ function analyzeSentencePatterns(text){
  });
  panel.classList.remove('hidden');
 }
+
+
+/* தொல்காப்பிய எழுத்ததிகார ஆதார வழிகாட்டி
+   குறிப்பு: இது நூற்பா வரம்புகளைக் காட்டும் ஆதார அட்டவணை மட்டுமே.
+   உரை/நூற்பா சரிபார்க்கப்படாத விதிகளை தானியங்கி திருத்தமாகப் பயன்படுத்தாது. */
+fetch('tolkappiyam_reference.json')
+ .then(r=>{if(!r.ok)throw new Error('tolkappiyam_reference');return r.json()})
+ .then(data=>{
+   const host=$('#tolkappiyamSections');
+   if(!host)return;
+   host.innerHTML='';
+   data.sections.forEach(section=>{
+     const card=document.createElement('article');
+     card.className='tolkappiyam-section';
+     const title=document.createElement('strong');title.textContent=section.name;
+     const range=document.createElement('span');range.className='sutra-range';range.textContent=`சூத்திரங்கள் ${section.sutras}`;
+     const desc=document.createElement('p');desc.textContent=section.focus;
+     card.append(title,range,desc);host.append(card);
+   });
+ })
+ .catch(()=>{
+   const host=$('#tolkappiyamSections');
+   if(host)host.innerHTML='<p class="empty">தொல்காப்பிய ஆதாரக் கோப்பை ஏற்ற முடியவில்லை.</p>';
+ });
+
+
+/* தொல்காப்பியம் – எழுத்ததிகாரம் பாகம் 2: ஆதார நூற்பா/உரை தேடல்.
+   இத்தரவுகள் வாசிப்பு மற்றும் ஆய்வுக்கானவை; தானியங்கி திருத்த விதிகள் அல்ல. */
+fetch('tolkappiyam_part2.json')
+ .then(r=>{if(!r.ok)throw new Error('tolkappiyam_part2');return r.json()})
+ .then(data=>{
+   const search=$('#tolkappiyamSearch'), filter=$('#tolkappiyamSectionFilter');
+   const host=$('#tolkappiyamPart2Results'), status=$('#tolkappiyamPart2Status');
+   if(!search||!filter||!host||!status)return;
+   const sections=[...new Set(data.sutras.map(x=>x.section).filter(Boolean))];
+   sections.forEach(s=>{const o=document.createElement('option');o.value=s;o.textContent=s;filter.append(o)});
+   status.textContent=`${data.sutras.length} நூற்பாக்கள் ஏற்றப்பட்டன · நூற்பா எண் வரம்பு ${data.sutra_number_range}.`;
+   const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+   function renderPart2(){
+     const q=search.value.trim().toLocaleLowerCase('ta'), sec=filter.value;
+     const results=data.sutras.filter(x=>(!sec||x.section===sec)&&(!q||`${x.number} ${x.section} ${x.subsection} ${x.sutra} ${x.commentary}`.toLocaleLowerCase('ta').includes(q)));
+     status.textContent=`${results.length} / ${data.sutras.length} நூற்பாக்கள்`;
+     host.innerHTML='';
+     if(!results.length){host.innerHTML='<p class="empty">பொருத்தமான நூற்பா கிடைக்கவில்லை. வேறு சொல்லை முயற்சிக்கவும்.</p>';return}
+     results.slice(0,60).forEach(x=>{
+       const article=document.createElement('details');article.className='part2-sutra';
+       const summary=document.createElement('summary');
+       summary.innerHTML=`<span class="part2-number">நூற்பா ${x.number}</span><span class="part2-sutra-title">${esc(x.sutra.split('\\n')[0]||x.subsection||'நூற்பா')}</span><span class="part2-chevron">＋</span>`;
+       const body=document.createElement('div');body.className='part2-sutra-body';
+       const section=document.createElement('p');section.className='part2-section-name';section.textContent=[x.section,x.subsection].filter(Boolean).join(' · ');
+       const verse=document.createElement('pre');verse.className='part2-verse';verse.textContent=x.sutra;
+       const commentary=document.createElement('div');commentary.className='part2-commentary';commentary.textContent=x.commentary||'இந்த நூற்பாவுக்கான உரைத் துணுக்கு தனியாகக் கிடைக்கவில்லை.';
+       body.append(section,verse,commentary);article.append(summary,body);host.append(article);
+     });
+     if(results.length>60){const note=document.createElement('p');note.className='part2-status';note.textContent='முதல் 60 முடிவுகள் மட்டும் காட்டப்படுகின்றன. தேடலை மேலும் குறுக்கவும்.';host.append(note)}
+   }
+   search.addEventListener('input',renderPart2);filter.addEventListener('change',renderPart2);renderPart2();
+ })
+ .catch(()=>{
+   const status=$('#tolkappiyamPart2Status');
+   if(status)status.textContent='பாகம் 2 ஆதாரக் கோப்பை ஏற்ற முடியவில்லை. JSON மற்றும் மூல Markdown கோப்புகள் ஒரே கோப்புறையில் உள்ளனவா எனச் சரிபார்க்கவும்.';
+ });
+
+
+/* தொல்காப்பியம் பாகம் 1: முழு மூல உரையில் தேடல். */
+fetch('tolkappiyam_part1.json')
+ .then(r=>{if(!r.ok)throw new Error('tolkappiyam_part1');return r.json()})
+ .then(data=>{
+   const search=$('#tolkappiyamPart1Search'),host=$('#tolkappiyamPart1Results'),status=$('#tolkappiyamPart1Status');
+   if(!search||!host||!status)return;
+   const lines=String(data.source_text||'').split(/\r?\n/);
+   status.textContent=`பாகம் 1 முழு உரை ஏற்றப்பட்டது · ${lines.length.toLocaleString('ta')} வரிகள்.`;
+   function render(){
+     const q=search.value.trim().toLocaleLowerCase('ta');host.innerHTML='';
+     if(!q){status.textContent=`பாகம் 1 முழு உரை ஏற்றப்பட்டது · ${lines.length.toLocaleString('ta')} வரிகள்.`;return}
+     const hits=[];
+     for(let i=0;i<lines.length;i++){
+       if(lines[i].toLocaleLowerCase('ta').includes(q)){
+         hits.push({line:i+1,text:lines.slice(Math.max(0,i-1),Math.min(lines.length,i+2)).join('\n')});
+         if(hits.length>=40)break;
+       }
+     }
+     status.textContent=`${hits.length} பொருத்தங்கள் காட்டப்படுகின்றன (அதிகபட்சம் 40).`;
+     if(!hits.length){host.innerHTML='<p class="empty">பொருத்தமான உரை கிடைக்கவில்லை.</p>';return}
+     hits.forEach(h=>{
+       const item=document.createElement('details');item.className='part2-sutra';
+       const summary=document.createElement('summary');summary.innerHTML=`<span class="part2-number">வரி ${h.line}</span><span class="part2-sutra-title">மூல உரைப் பகுதி</span><span class="part2-chevron">＋</span>`;
+       const body=document.createElement('div');body.className='part2-sutra-body';
+       const pre=document.createElement('pre');pre.className='part2-commentary';pre.textContent=h.text;
+       body.append(pre);item.append(summary,body);host.append(item);
+     });
+   }
+   search.addEventListener('input',render);
+ })
+ .catch(()=>{const s=$('#tolkappiyamPart1Status');if(s)s.textContent='பாகம் 1 ஆதாரக் கோப்பை ஏற்ற முடியவில்லை.'});
